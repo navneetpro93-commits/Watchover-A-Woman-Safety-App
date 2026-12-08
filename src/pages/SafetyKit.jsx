@@ -522,7 +522,7 @@ function SafetyKit() {
                     {kitItems.map((item) => {
                       const localized = getLocalizedItem(item);
                       return (
-                        <div key={item.id} className="top-kit-item-card">
+                        <div key={item.id} className={`top-kit-item-card ${item.isPacked ? 'card-packed' : ''}`}>
                           <div className="top-kit-item-main">
                             <button
                               type="button"

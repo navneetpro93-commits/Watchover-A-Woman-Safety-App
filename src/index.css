@@ -4087,18 +4087,25 @@ input:checked+.toggle-slider:before {
 
 .top-kit-item-card {
     background-color: var(--bg-main);
-    border: 1px solid var(--border-color);
+    border: 1.5px solid var(--border-color);
     border-radius: var(--radius-md);
-    padding: 14px 16px;
+    padding: 16px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    transition: border-color 0.2s ease;
+    gap: 14px;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .top-kit-item-card:hover {
     border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.top-kit-item-card.card-packed {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), var(--bg-main));
 }
 
 .top-kit-item-main {
@@ -4106,15 +4113,49 @@ input:checked+.toggle-slider:before {
     align-items: center;
     gap: 12px;
     flex: 1;
+    min-width: 0;
+}
+
+.packed-toggle-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.packed-toggle-btn:hover {
+    border-color: #10b981;
+    color: #10b981;
+    background-color: rgba(16, 185, 129, 0.1);
+}
+
+.packed-check.active {
+    color: #10b981;
+}
+
+.top-kit-item-card.card-packed .packed-toggle-btn {
+    border-color: #10b981;
+    background-color: rgba(16, 185, 129, 0.15);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
 }
 
 .top-kit-item-details {
     display: flex;
     flex-direction: column;
+    gap: 3px;
+    min-width: 0;
 }
 
 .top-item-title {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     font-weight: 700;
     color: var(--secondary);
     line-height: 1.35;
@@ -4134,6 +4175,118 @@ input:checked+.toggle-slider:before {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-shrink: 0;
+}
+
+/* Modern Stepper Quantity Controls */
+.quantity-controller {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 4px;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: none;
+    background-color: var(--bg-main);
+    color: var(--secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.qty-btn:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.qty-value {
+    min-width: 22px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--secondary);
+}
+
+.btn-remove-item {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-remove-item:hover {
+    border-color: rgba(239, 68, 68, 0.45);
+    background-color: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+}
+
+/* Bag Packing Progress Meter */
+.kit-packed-meter.top-packed-meter {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+}
+
+.meter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+    color: var(--text-main);
+}
+
+.meter-header span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--secondary);
+}
+
+.meter-header span svg {
+    color: #10b981;
+}
+
+.meter-header strong {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.meter-track {
+    width: 100%;
+    height: 8px;
+    background-color: var(--border-color);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+    border-radius: 999px;
+    transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 
@@ -4766,6 +4919,12 @@ input:checked+.toggle-slider:before {
     }
     .top-kit-items-grid {
         grid-template-columns: 1fr;
+    }
+    .top-kit-item-card {
+        flex-wrap: wrap;
+    }
+    .top-kit-item-controls {
+        margin-left: auto;
     }
     .top-kit-footer {
         flex-direction: column;
