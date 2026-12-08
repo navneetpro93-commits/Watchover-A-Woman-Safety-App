@@ -294,6 +294,8 @@ function SafetyKit() {
   const [notification, setNotification] = useState('');
   const [isKitExpanded, setIsKitExpanded] = useState(true);
   const [isHistoryModalOpen, setIsHistoryModalOpen] = useState(false);
+  const [isSaveModalOpen, setIsSaveModalOpen] = useState(false);
+  const [kitNameInput, setKitNameInput] = useState('');
 
   // Active translation dictionary with English fallback
   const t = UI_TRANSLATIONS[currentLanguage] || UI_TRANSLATIONS.en;
@@ -347,18 +349,23 @@ function SafetyKit() {
     toast.success(t.alertAdded(localized.name), { title: 'Item Added to Kit' });
   };
 
-  // Save current kit to history
+  // Open modern Save Kit modal
   const handleSaveCurrentKit = () => {
     if (kitItems.length === 0) {
       toast.warning(t.alertEmptySave, { title: 'Kit is Empty' });
       return;
     }
-    const defaultName = prompt(t.promptName, `Emergency Kit #${savedKitsHistory.length + 1}`);
-    if (defaultName !== null) {
-      const trimmed = defaultName.trim() || `Emergency Kit #${savedKitsHistory.length + 1}`;
-      dispatch(saveCurrentKit({ name: trimmed }));
-      toast.success(t.alertSaved(trimmed), { title: 'Kit Saved' });
-    }
+    setKitNameInput(`Emergency Kit #${savedKitsHistory.length + 1}`);
+    setIsSaveModalOpen(true);
+  };
+
+  // Submit Save Kit modal
+  const handleConfirmSaveKit = (e) => {
+    if (e) e.preventDefault();
+    const trimmed = kitNameInput.trim() || `Emergency Kit #${savedKitsHistory.length + 1}`;
+    dispatch(saveCurrentKit({ name: trimmed }));
+    setIsSaveModalOpen(false);
+    toast.success(t.alertSaved(trimmed), { title: 'Kit Saved' });
   };
 
   // Restore saved kit from history
@@ -780,6 +787,102 @@ function SafetyKit() {
                 {t.close}
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* 4. Modern Save Emergency Kit Modal */}
+      {isSaveModalOpen && (
+        <div className="kit-history-modal-backdrop" onClick={() => setIsSaveModalOpen(false)}>
+          <div className="save-kit-modal-card" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+            <div className="save-kit-modal-header">
+              <div className="save-kit-title-group">
+                <div className="save-kit-icon-badge">
+                  <BookmarkPlus size={22} />
+                </div>
+                <div>
+                  <h3>{t.confirmKit}</h3>
+                  <p>Save this gear configuration for quick 1-tap loading later</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn-close-modal"
+                onClick={() => setIsSaveModalOpen(false)}
+                aria-label="Close save modal"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <form onSubmit={handleConfirmSaveKit} className="save-kit-modal-form">
+              <div className="save-kit-input-group">
+                <label htmlFor="kitNameInput">{t.promptName}</label>
+                <input
+                  id="kitNameInput"
+                  type="text"
+                  className="save-kit-input"
+                  value={kitNameInput}
+                  onChange={(e) => setKitNameInput(e.target.value)}
+                  placeholder="e.g., Night Commute Kit"
+                  maxLength={48}
+                  autoFocus
+                />
+              </div>
+
+              {/* Quick Label Presets */}
+              <div className="save-kit-presets">
+                {['Night Commute', 'Solo Travel', 'College Bag', 'Weekend Trip'].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    className={`save-preset-chip ${kitNameInput === preset ? 'active' : ''}`}
+                    onClick={() => setKitNameInput(preset)}
+                  >
+                    {preset}
+                  </button>
+                ))}
+              </div>
+
+              {/* Snapshot Preview */}
+              <div className="save-kit-snapshot-box">
+                <div className="snapshot-stats-row">
+                  <span className="snapshot-stat">
+                    <PackageCheck size={15} /> {t.itemsBadge(totalQuantity)}
+                  </span>
+                  <span className="snapshot-stat">
+                    <CheckCircle2 size={15} /> {packedCount}/{kitItems.length} Packed
+                  </span>
+                  <span className="snapshot-price">₹{totalCost}</span>
+                </div>
+                <div className="history-items-chips">
+                  {kitItems.map((item) => {
+                    const localized = getLocalizedItem(item);
+                    return (
+                      <span key={item.id} className="history-item-chip">
+                        {localized.name} &times; {item.quantity}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="save-kit-modal-actions">
+                <button
+                  type="button"
+                  className="btn-secondary-outline save-kit-cancel-btn"
+                  onClick={() => setIsSaveModalOpen(false)}
+                >
+                  {t.close}
+                </button>
+                <button
+                  type="submit"
+                  className="btn-primary save-kit-submit-btn"
+                >
+                  <ShieldCheck size={18} /> {t.confirmKit}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

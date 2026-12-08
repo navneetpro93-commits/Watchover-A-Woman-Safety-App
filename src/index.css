@@ -8116,3 +8116,196 @@ input:checked+.toggle-slider:before {
     height: 50px;
   }
 }
+
+/* ==========================================================================
+   24. Modern Save Emergency Kit Modal Styles
+   ========================================================================== */
+
+.save-kit-modal-card {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+  animation: fadeIn 0.2s ease-out;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.save-kit-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.save-kit-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.save-kit-icon-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), rgba(99, 102, 241, 0.14));
+  border: 1px solid rgba(244, 63, 94, 0.28);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.save-kit-title-group h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--secondary);
+  margin: 0 0 4px 0;
+}
+
+.save-kit-title-group p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.save-kit-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.save-kit-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.save-kit-input-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.save-kit-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-color);
+  background-color: var(--bg-main);
+  color: var(--secondary);
+  font-size: 0.96rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.save-kit-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.16);
+}
+
+.save-kit-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.save-preset-chip {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.save-preset-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.save-preset-chip.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.save-kit-snapshot-box {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.snapshot-stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.snapshot-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.snapshot-stat svg {
+  color: #10b981;
+}
+
+.snapshot-price {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.save-kit-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.save-kit-cancel-btn {
+  padding: 11px 20px;
+  font-size: 0.9rem;
+}
+
+.save-kit-submit-btn {
+  padding: 11px 22px;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 480px) {
+  .save-kit-modal-card {
+    padding: 20px 16px;
+  }
+  .save-kit-modal-actions {
+    flex-direction: column-reverse;
+  }
+  .save-kit-cancel-btn,
+  .save-kit-submit-btn {
+    width: 100%;
+  }
+}
