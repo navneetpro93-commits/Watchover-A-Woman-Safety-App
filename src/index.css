@@ -5707,11 +5707,21 @@ input:checked+.toggle-slider:before {
   border-radius: 6px;
 }
 
-.police-women-desk-pill {
+.police-women-desk-pill,
+.police-general-pill {
   font-size: 0.72rem;
   font-weight: 700;
   background-color: rgba(16, 185, 129, 0.12);
   color: #10b981;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.police-live-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: rgba(59, 130, 246, 0.14);
+  color: #3b82f6;
   padding: 2px 8px;
   border-radius: 6px;
 }
@@ -5751,13 +5761,15 @@ input:checked+.toggle-slider:before {
   white-space: nowrap;
 }
 
-.police-action-btn.call {
+.police-action-btn.call,
+.police-action-btn.directions {
   background-color: var(--card-bg);
   color: var(--secondary);
   border: 1px solid var(--border-color);
 }
 
-.police-action-btn.call:hover {
+.police-action-btn.call:hover,
+.police-action-btn.directions:hover {
   border-color: var(--primary);
   color: var(--primary);
   transform: translateY(-2px);
@@ -5780,6 +5792,90 @@ input:checked+.toggle-slider:before {
   color: #10b981;
   border: 1px solid rgba(16, 185, 129, 0.3);
   box-shadow: none;
+}
+
+.nearby-stations-sublist {
+  width: 100%;
+  border-top: 1px solid var(--border-color);
+  padding-top: 14px;
+  margin-top: 4px;
+}
+
+.nearby-sublist-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.nearby-stations-subgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.nearby-station-mini-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.mini-station-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mini-station-info strong {
+  font-size: 0.84rem;
+  color: var(--secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-station-info small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-station-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mini-station-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  color: var(--secondary);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.mini-station-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 @media (max-width: 768px) {

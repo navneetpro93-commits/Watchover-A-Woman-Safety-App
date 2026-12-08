@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Navigation, 
   MapPin, 
@@ -20,7 +20,7 @@ import {
 import { useGeolocation } from '../utils/useGeolocation';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../utils/useLanguage';
-import { getNearestPoliceStation } from '../utils/policeDirectory';
+import { getRankedPoliceStations, fetchNearbyPoliceStations } from '../utils/policeDirectory';
 
 /**
  * LiveTracker Component (Step 2 of Live GPS Tracking)
@@ -50,9 +50,55 @@ function LiveTracker({ emergencyContacts = [] }) {
   const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [isDispatchedToPolice, setIsDispatchedToPolice] = useState(false);
+  const [nearbyStations, setNearbyStations] = useState(() =>
+    getRankedPoliceStations(coordinates.latitude, coordinates.longitude, 3)
+  );
+  const [isSearchingPolice, setIsSearchingPolice] = useState(false);
+  const [isLivePoliceData, setIsLivePoliceData] = useState(false);
+  const lastLookupCoordsRef = useRef({ lat: null, lon: null });
 
-  // Dynamically resolve nearest police station based on current coordinates
-  const nearestPolice = getNearestPoliceStation(coordinates.latitude, coordinates.longitude);
+  // Fetch real nearby general-purpose police stations when GPS coordinates lock or shift
+  useEffect(() => {
+    const lat = coordinates.latitude;
+    const lon = coordinates.longitude;
+
+    if (!lat || !lon) {
+      setNearbyStations(getRankedPoliceStations(null, null, 3));
+      setIsLivePoliceData(false);
+      return;
+    }
+
+    // Avoid redundant Overpass lookups if user moved less than ~500m
+    const prev = lastLookupCoordsRef.current;
+    if (
+      prev.lat !== null &&
+      Math.abs(prev.lat - lat) < 0.005 &&
+      Math.abs(prev.lon - lon) < 0.005
+    ) {
+      return;
+    }
+
+    lastLookupCoordsRef.current = { lat, lon };
+    let isCancelled = false;
+    setIsSearchingPolice(true);
+
+    fetchNearbyPoliceStations(lat, lon, 3)
+      .then(({ stations, isLiveLookup }) => {
+        if (isCancelled) return;
+        setNearbyStations(stations);
+        setIsLivePoliceData(isLiveLookup);
+      })
+      .finally(() => {
+        if (!isCancelled) setIsSearchingPolice(false);
+      });
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [coordinates.latitude, coordinates.longitude]);
+
+  const nearestPolice = nearbyStations[0] || getRankedPoliceStations(coordinates.latitude, coordinates.longitude, 1)[0];
+  const otherNearbyStations = nearbyStations.slice(1);
 
   // Copy GPS Coordinates or Google Maps Link to Clipboard
   const handleCopyLink = () => {
@@ -272,7 +318,7 @@ function LiveTracker({ emergencyContacts = [] }) {
         )}
       </div>
 
-      {/* 4.2 Nearest Police Station Radar Card (Step 2) */}
+      {/* 4.2 Nearest General-Purpose Police Station Radar Card */}
       <div className="nearest-police-card">
         <div className="police-card-left">
           <div className="police-icon-badge">
@@ -280,10 +326,13 @@ function LiveTracker({ emergencyContacts = [] }) {
           </div>
           <div className="police-info">
             <div className="police-badge-row">
-              <span className="police-tag">Nearest Station</span>
-              <span className="police-distance-tag">{nearestPolice.distanceFormatted}</span>
-              {nearestPolice.hasWomenHelpDesk && (
-                <span className="police-women-desk-pill">24x7 Women Help Desk</span>
+              <span className="police-tag">Nearest Police Station</span>
+              <span className="police-distance-tag">
+                {isSearchingPolice ? 'Scanning nearby...' : nearestPolice.distanceFormatted}
+              </span>
+              <span className="police-general-pill">General Public &amp; 24x7 Emergency</span>
+              {isLivePoliceData && (
+                <span className="police-live-pill">Live GPS Radar</span>
               )}
             </div>
             <h4 className="police-name">{nearestPolice.name}</h4>
@@ -292,7 +341,7 @@ function LiveTracker({ emergencyContacts = [] }) {
         </div>
 
         <div className="police-card-actions">
-          {/* Direct Landline Dial */}
+          {/* Direct Landline / Emergency Dial */}
           <a 
             href={`tel:${nearestPolice.phone}`}
             className="police-action-btn call"
@@ -300,6 +349,18 @@ function LiveTracker({ emergencyContacts = [] }) {
           >
             <PhoneCall size={14} />
             <span>Call Station ({nearestPolice.phone})</span>
+          </a>
+
+          {/* Google Maps Directions to Police Station */}
+          <a
+            href={`https://www.google.com/maps/dir/?api=1&destination=${nearestPolice.latitude},${nearestPolice.longitude}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="police-action-btn directions"
+            title={`Get walking/driving directions to ${nearestPolice.name}`}
+          >
+            <ExternalLink size={14} />
+            <span>Directions</span>
           </a>
 
           {/* Location Dispatch Simulation */}
@@ -312,6 +373,37 @@ function LiveTracker({ emergencyContacts = [] }) {
             <span>{isDispatchedToPolice ? 'Location Shared with Station' : 'Share GPS with Police'}</span>
           </button>
         </div>
+
+        {/* Additional Nearby General Police Stations */}
+        {otherNearbyStations.length > 0 && (
+          <div className="nearby-stations-sublist">
+            <span className="nearby-sublist-label">Other Nearby General Police Stations:</span>
+            <div className="nearby-stations-subgrid">
+              {otherNearbyStations.map((station) => (
+                <div key={station.id} className="nearby-station-mini-card">
+                  <div className="mini-station-info">
+                    <strong>{station.name}</strong>
+                    <small>{station.distanceFormatted} • {station.address}</small>
+                  </div>
+                  <div className="mini-station-actions">
+                    <a href={`tel:${station.phone}`} className="mini-station-btn" title={`Call ${station.phone}`}>
+                      <PhoneCall size={12} /> {station.phone}
+                    </a>
+                    <a
+                      href={`https://www.google.com/maps/dir/?api=1&destination=${station.latitude},${station.longitude}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mini-station-btn"
+                      title="Open Directions"
+                    >
+                      <ExternalLink size={12} /> Map
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* 5. Guardian WhatsApp Instant Dispatch Panel */}

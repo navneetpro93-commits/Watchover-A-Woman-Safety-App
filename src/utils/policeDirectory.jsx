@@ -38,91 +38,98 @@ export function calculateDistanceKm(lat1, lon1, lat2, lon2) {
 }
 
 /**
- * Regional Police Stations & 24x7 Women Safety Help Desks Registry
- * Each facility contains GPS coordinates, contact phone numbers, jurisdiction, and address.
+ * Regional General-Purpose Police Stations & 24x7 Emergency Desks Registry (Fallback)
+ * Each facility serves the general public (traffic, crime, theft, medical/emergency, and women safety).
  */
 export const POLICE_STATIONS_DIRECTORY = [
   {
     id: 'ps-central',
-    name: 'Central District Police Headquarters & Women Cell',
-    type: 'District Headquarters',
+    name: 'Central District Police Station (General & Emergency)',
+    type: 'General Public Police Station',
     phone: '011-23261377',
     altPhone: '112',
     latitude: 28.6431,
     longitude: 77.2197,
     address: 'Daryaganj, Central Zone, New Delhi',
+    isGeneralPublic: true,
     hasWomenHelpDesk: true,
     avgResponseMinutes: 6
   },
   {
     id: 'ps-connaught',
     name: 'Connaught Place Police Station',
-    type: 'Special Response Unit',
+    type: 'General Public Police Station',
     phone: '011-23745100',
     altPhone: '112',
     latitude: 28.6315,
     longitude: 77.2167,
     address: 'Outer Circle, Connaught Place, New Delhi',
+    isGeneralPublic: true,
     hasWomenHelpDesk: true,
     avgResponseMinutes: 5
   },
   {
     id: 'ps-south',
-    name: 'Hauz Khas Police Station & Special Women Squad',
-    type: 'Rapid Action Station',
+    name: 'Hauz Khas Police Station',
+    type: 'General & Rapid Action Station',
     phone: '011-26568100',
     altPhone: '112',
     latitude: 28.5494,
     longitude: 77.2001,
     address: 'Aurobindo Marg, Hauz Khas, New Delhi',
+    isGeneralPublic: true,
     hasWomenHelpDesk: true,
     avgResponseMinutes: 7
   },
   {
     id: 'ps-north',
     name: 'Civil Lines Police Station',
-    type: 'Sub-Divisional Station',
+    type: 'General Sub-Divisional Station',
     phone: '011-23812100',
     altPhone: '112',
     latitude: 28.6814,
     longitude: 77.2227,
     address: 'Rajpur Road, Civil Lines, North Zone',
+    isGeneralPublic: true,
     hasWomenHelpDesk: true,
     avgResponseMinutes: 8
   },
   {
     id: 'ps-cyber',
-    name: 'Women & Cyber Crime Specialized Police Station',
-    type: 'Cyber & Women Specialized',
+    name: 'Cyber Crime & General Assistance Police Station',
+    type: 'General & Cyber Crime Station',
     phone: '1930',
-    altPhone: '011-20892600',
+    altPhone: '112',
     latitude: 28.5708,
     longitude: 77.2285,
     address: 'Police Complex, Sector 7, South Central Zone',
+    isGeneralPublic: true,
     hasWomenHelpDesk: true,
     avgResponseMinutes: 5
   },
   {
     id: 'ps-west',
     name: 'Rajouri Garden Police Station',
-    type: 'Sub-Divisional Station',
+    type: 'General Sub-Divisional Station',
     phone: '011-25442100',
     altPhone: '112',
     latitude: 28.6415,
     longitude: 77.1218,
     address: 'Major Sudesh Kumar Marg, Rajouri Garden',
+    isGeneralPublic: true,
     hasWomenHelpDesk: true,
     avgResponseMinutes: 8
   },
   {
     id: 'ps-east',
-    name: 'Preet Vihar Police Station & Women Desk',
-    type: 'Sub-Divisional Station',
+    name: 'Preet Vihar Police Station',
+    type: 'General Sub-Divisional Station',
     phone: '011-22522100',
     altPhone: '112',
     latitude: 28.6418,
     longitude: 77.2946,
     address: 'Vikas Marg, Preet Vihar, East Zone',
+    isGeneralPublic: true,
     hasWomenHelpDesk: true,
     avgResponseMinutes: 7
   }
@@ -170,4 +177,142 @@ export function getRankedPoliceStations(userLat, userLon, limit = 3) {
 export function getNearestPoliceStation(userLat, userLon) {
   const ranked = getRankedPoliceStations(userLat, userLon, 1);
   return ranked[0] || POLICE_STATIONS_DIRECTORY[0];
+}
+
+/**
+ * Queries OpenStreetMap Overpass API & Nominatim for real-world general-purpose
+ * police stations close to the user's live GPS coordinates (within 15 km).
+ * Never returns far-away hardcoded stations from another city.
+ *
+ * @param {number} userLat
+ * @param {number} userLon
+ * @param {number} limit
+ * @returns {Promise<{ stations: Array, isLiveLookup: boolean }>}
+ */
+export async function fetchNearbyPoliceStations(userLat, userLon, limit = 3) {
+  if (!userLat || !userLon) {
+    return {
+      stations: [],
+      isLiveLookup: false
+    };
+  }
+
+  const maxDistanceKm = 25;
+
+  // 1. Try Overpass API (within 12km radius)
+  try {
+    const query = `[out:json][timeout:10];(node["amenity"="police"](around:12000,${userLat},${userLon});way["amenity"="police"](around:12000,${userLat},${userLon});relation["amenity"="police"](around:12000,${userLat},${userLon}););out center;`;
+    const response = await fetch('https://overpass-api.de/api/interpreter', {
+      method: 'POST',
+      body: query
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      const elements = Array.isArray(data?.elements) ? data.elements : [];
+
+      const mapped = elements
+        .map((el) => {
+          const lat = el.lat ?? el.center?.lat;
+          const lon = el.lon ?? el.center?.lon;
+          if (!lat || !lon) return null;
+
+          const tags = el.tags || {};
+          const name = tags.name || tags['name:en'] || 'Local Police Station';
+          const addressParts = [
+            tags['addr:street'],
+            tags['addr:suburb'] || tags['addr:neighbourhood'],
+            tags['addr:city'] || tags['addr:district']
+          ].filter(Boolean);
+
+          const dist = calculateDistanceKm(userLat, userLon, lat, lon);
+
+          return {
+            id: `osm-${el.type}-${el.id}`,
+            name,
+            type: 'General Public Police Station',
+            phone: tags.phone || tags['contact:phone'] || '112',
+            altPhone: '112',
+            latitude: lat,
+            longitude: lon,
+            address: addressParts.length > 0 ? addressParts.join(', ') : `GPS: ${lat.toFixed(4)}, ${lon.toFixed(4)}`,
+            isGeneralPublic: true,
+            distanceKm: dist,
+            distanceFormatted: dist !== null ? `${dist} km away` : 'Nearby'
+          };
+        })
+        .filter((s) => s && (s.distanceKm === null || s.distanceKm <= maxDistanceKm))
+        .sort((a, b) => (a.distanceKm ?? 999999) - (b.distanceKm ?? 999999));
+
+      if (mapped.length > 0) {
+        return {
+          stations: mapped.slice(0, limit),
+          isLiveLookup: true
+        };
+      }
+    }
+  } catch (err) {
+    console.warn('Overpass police lookup failed, trying Nominatim:', err);
+  }
+
+  // 2. Try OpenStreetMap Nominatim bounded search around user's exact coordinates (~15km box)
+  try {
+    const delta = 0.14;
+    const viewbox = `${userLon - delta},${userLat + delta},${userLon + delta},${userLat - delta}`;
+    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=police+station&bounded=1&viewbox=${viewbox}&limit=10`;
+    const res = await fetch(url, {
+      headers: { Accept: 'application/json' }
+    });
+
+    if (res.ok) {
+      const results = await res.json();
+      if (Array.isArray(results) && results.length > 0) {
+        const mapped = results
+          .map((item) => {
+            const lat = parseFloat(item.lat);
+            const lon = parseFloat(item.lon);
+            if (isNaN(lat) || isNaN(lon)) return null;
+            const dist = calculateDistanceKm(userLat, userLon, lat, lon);
+            const parts = (item.display_name || '').split(',').map((p) => p.trim());
+            const name = parts[0] || 'Local Police Station';
+            const address = parts.slice(1, 4).join(', ') || `GPS: ${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+
+            return {
+              id: `nom-${item.place_id}`,
+              name,
+              type: 'General Public Police Station',
+              phone: '112',
+              altPhone: '112',
+              latitude: lat,
+              longitude: lon,
+              address,
+              isGeneralPublic: true,
+              distanceKm: dist,
+              distanceFormatted: dist !== null ? `${dist} km away` : 'Nearby'
+            };
+          })
+          .filter((s) => s && s.distanceKm !== null && s.distanceKm <= maxDistanceKm)
+          .sort((a, b) => a.distanceKm - b.distanceKm);
+
+        if (mapped.length > 0) {
+          return {
+            stations: mapped.slice(0, limit),
+            isLiveLookup: true
+          };
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('Nominatim police lookup failed:', err);
+  }
+
+  // 3. Only use local directory fallback if a station is actually within 25km of user
+  const nearbyFallback = getRankedPoliceStations(userLat, userLon, limit).filter(
+    (s) => s.distanceKm !== null && s.distanceKm <= maxDistanceKm
+  );
+
+  return {
+    stations: nearbyFallback,
+    isLiveLookup: false
+  };
 }
