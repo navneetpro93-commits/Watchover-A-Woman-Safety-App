@@ -66,27 +66,42 @@ function App() {
 
   // Handle successful user login
   const handleLogin = (userData) => {
-    const defaultUser = {
+    const activeUser = {
+      id: userData.id || `user_${Date.now()}`,
       name: userData.name || 'WatchOver Member',
       email: userData.email || 'user@watchover.org',
-      phone: '+91 98765 43210',
-      altPhone: '+91 98765 01234',
-      emergencyContacts: [
-        { id: 1, name: 'Primary Guardian', phone: '+91 91234 56789' },
-        { id: 2, name: 'Secondary Contact', phone: '+91 98765 00000' }
-      ],
-      notifications: true,
-      locationPermission: true
+      phone: userData.phone || '',
+      altPhone: userData.altPhone || '',
+      emergencyContacts: Array.isArray(userData.emergencyContacts) ? userData.emergencyContacts : [],
+      notifications: userData.notifications !== undefined ? userData.notifications : true,
+      locationPermission: userData.locationPermission !== undefined ? userData.locationPermission : true,
+      createdAt: userData.createdAt || new Date().toISOString()
     };
-    setUser(defaultUser);
-    localStorage.setItem('watchover_user', JSON.stringify(defaultUser));
-    toast.success(`Welcome back, ${defaultUser.name}! Session authenticated.`, { title: 'Login Successful' });
+    setUser(activeUser);
+    localStorage.setItem('watchover_user', JSON.stringify(activeUser));
+    toast.success(`Welcome back, ${activeUser.name}! Session authenticated.`, { title: 'Login Successful' });
   };
 
-  // Handle profile / settings update
+  // Handle profile / settings update (sync both active session and registered user record)
   const handleUpdateUser = (updatedUserData) => {
     setUser(updatedUserData);
     localStorage.setItem('watchover_user', JSON.stringify(updatedUserData));
+
+    try {
+      const stored = localStorage.getItem('watchover_users');
+      const users = stored ? JSON.parse(stored) : [];
+      if (Array.isArray(users)) {
+        const updatedList = users.map((u) =>
+          u.email && updatedUserData.email && u.email.toLowerCase() === updatedUserData.email.toLowerCase()
+            ? { ...u, ...updatedUserData, password: u.password }
+            : u
+        );
+        localStorage.setItem('watchover_users', JSON.stringify(updatedList));
+      }
+    } catch (err) {
+      console.error('Failed to sync updated user in localStorage:', err);
+    }
+
     toast.info('Personal safety profile and guardian details saved.', { title: 'Settings Updated' });
   };
 

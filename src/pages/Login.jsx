@@ -23,26 +23,50 @@ function Login({ onLogin }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!email || !password) {
+    const trimmedEmail = email.trim().toLowerCase();
+
+    if (!trimmedEmail || !password) {
       setMessage('Please enter both email and password.');
       setIsSuccess(false);
       return;
     }
 
-    // Derive a clean display name from email (e.g., alex@gmail.com -> Alex)
-    const derivedName = email.split('@')[0];
-    const formattedName = derivedName.charAt(0).toUpperCase() + derivedName.slice(1);
+    // Read registered users from localStorage
+    let registeredUsers = [];
+    try {
+      const stored = localStorage.getItem('watchover_users');
+      registeredUsers = stored ? JSON.parse(stored) : [];
+      if (!Array.isArray(registeredUsers)) registeredUsers = [];
+    } catch {
+      registeredUsers = [];
+    }
 
-    const userData = {
-      name: formattedName,
-      email: email
-    };
+    // Match user by email
+    const matchedUser = registeredUsers.find(
+      (u) => u.email && u.email.toLowerCase() === trimmedEmail
+    );
+
+    if (!matchedUser) {
+      setMessage('No account found with this email. Please sign up first.');
+      setIsSuccess(false);
+      return;
+    }
+
+    // Verify password matches stored account password
+    if (matchedUser.password !== password) {
+      setMessage('Incorrect password. Please try again.');
+      setIsSuccess(false);
+      return;
+    }
+
+    // Build active session payload (excluding raw password)
+    const { password: _removed, ...sessionUser } = matchedUser;
 
     setMessage('Login successful! Redirecting to Home...');
     setIsSuccess(true);
 
     if (onLogin) {
-      onLogin(userData);
+      onLogin(sessionUser);
     }
 
     setTimeout(() => {

@@ -22,8 +22,17 @@ function Signup() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!name || !email || !password || !confirmPassword) {
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim().toLowerCase();
+
+    if (!trimmedName || !trimmedEmail || !password || !confirmPassword) {
       setMessage('Please fill in all fields.');
+      setIsSuccess(false);
+      return;
+    }
+
+    if (password.length < 6) {
+      setMessage('Password must be at least 6 characters long.');
       setIsSuccess(false);
       return;
     }
@@ -34,12 +43,49 @@ function Signup() {
       return;
     }
 
-    setMessage('Account created successfully! Redirecting to Login...');
+    // Load existing registered users from localStorage
+    let existingUsers = [];
+    try {
+      const stored = localStorage.getItem('watchover_users');
+      existingUsers = stored ? JSON.parse(stored) : [];
+      if (!Array.isArray(existingUsers)) existingUsers = [];
+    } catch {
+      existingUsers = [];
+    }
+
+    // Prevent duplicate registration with the same email
+    const alreadyExists = existingUsers.some(
+      (u) => u.email && u.email.toLowerCase() === trimmedEmail
+    );
+
+    if (alreadyExists) {
+      setMessage('An account with this email already exists. Please log in.');
+      setIsSuccess(false);
+      return;
+    }
+
+    const newUser = {
+      id: `user_${Date.now()}`,
+      name: trimmedName,
+      email: trimmedEmail,
+      password: password,
+      phone: '',
+      altPhone: '',
+      emergencyContacts: [],
+      notifications: true,
+      locationPermission: true,
+      createdAt: new Date().toISOString()
+    };
+
+    const updatedUsers = [...existingUsers, newUser];
+    localStorage.setItem('watchover_users', JSON.stringify(updatedUsers));
+
+    setMessage('Account created and saved! Redirecting to Login...');
     setIsSuccess(true);
 
     setTimeout(() => {
       navigate('/login');
-    }, 1500);
+    }, 1200);
   };
 
   return (
