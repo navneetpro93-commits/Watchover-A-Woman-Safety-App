@@ -32,9 +32,9 @@ Our mission is to contribute to a safer India where women can feel more confiden
 - **Responsive and Structured UI:** Organizes the application into accessible pages and reusable components.
 - **Live GPS Tracking:** Enable location sharing to support emergency assistance.
 - **Nearby Police Stations:** Help users identify police stations near their current location.
-- **Fake Call
-- **Safety Kit
-- **Successfully deployed on Vercel and tested.
+- Fake Call
+- Safety Kit
+- Successfully deployed on Vercel and tested.
 
 ## 🛠️ Technology Stack
 
