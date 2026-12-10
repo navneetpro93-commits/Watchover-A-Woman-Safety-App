@@ -131,18 +131,7 @@ export function stopRingtone() {
 }
 
 /**
- * Supported Fake Call Voice Languages
- */
-export const VOICE_LANGUAGES = [
-  { id: 'hi', label: 'Hindi (हिंदी)', langCode: 'hi-IN' },
-  { id: 'hinglish', label: 'Hinglish (Indian)', langCode: 'en-IN' },
-  { id: 'en', label: 'Indian English', langCode: 'en-IN' },
-  { id: 'pa', label: 'Punjabi (ਪੰਜਾਬੀ)', langCode: 'pa-IN' },
-  { id: 'kn', label: 'Kannada (ಕನ್ನಡ)', langCode: 'kn-IN' }
-];
-
-/**
- * Scripted human-translated dialogues and Indian acoustic profiles for caller personas
+ * Scripted Hinglish (Indian) dialogues and Indian acoustic profiles for caller personas
  */
 export const CALLER_SCRIPTS = {
   dad: {
@@ -152,14 +141,8 @@ export const CALLER_SCRIPTS = {
     gender: "male",
     pitch: 0.85,
     rate: 0.92,
-    scripts: {
-      hi: "हाँ बेटा, कहाँ पहुँचे हो? मैं मेन रोड पर गाड़ी लेकर बाहर खड़ा हूँ। अपनी लाइव लोकेशन भेजो और जल्दी बाहर आओ, मैं यहीं से देख रहा हूँ।",
-      hinglish: "Haan beta, kahan pahunche ho? Main main road pe car leke bahar khada hoon. Apni live location bhejo aur jaldi bahar aao, main yahin se dekh raha hoon.",
-      en: "Beta, where have you reached? I am parked right outside on the main road with the car. Share your live location and come out quickly, I am watching the road.",
-      pa: "ਹਾਂ ਬੇਟਾ, ਕਿੱਥੇ ਪਹੁੰਚੇ ਹੋ? ਮੈਂ ਮੇਨ ਰੋਡ ਉੱਤੇ ਗੱਡੀ ਲੈ ਕੇ ਬਾਹਰ ਖੜ੍ਹਾ ਹਾਂ। ਆਪਣੀ ਲਾਈਵ ਲੋਕੇਸ਼ਨ ਭੇਜੋ ਤੇ ਜਲਦੀ ਬਾਹਰ ਆਓ।",
-      kn: "ಹಲೋ ಮಗು, ಎಲ್ಲಿಗೆ ಬಂದಿದ್ದೀಯಾ? ನಾನು ಮುಖ್ಯ ರಸ್ತೆಯಲ್ಲಿ ಕಾರಿನೊಂದಿಗೆ ಹೊರಗೆ ಕಾಯುತ್ತಿದ್ದೇನೆ. ನಿನ್ನ ಲೈವ್ ಲೊಕೇಶನ್ ಕಳುಹಿಸು ಮತ್ತು ಬೇಗ ಹೊರಗೆ ಬಾ."
-    },
-    script: "हाँ बेटा, कहाँ पहुँचे हो? मैं मेन रोड पर गाड़ी लेकर बाहर खड़ा हूँ। अपनी लाइव लोकेशन भेजो और जल्दी बाहर आओ, मैं यहीं से देख रहा हूँ।"
+    langCode: "en-IN",
+    script: "Haan beta, kahan pahunche ho? Main main road pe car leke bahar khada hoon. Apni live location bhejo aur jaldi bahar aao, main yahin se dekh raha hoon."
   },
   police: {
     name: "Inspector Sharma (Dispatch)",
@@ -168,14 +151,8 @@ export const CALLER_SCRIPTS = {
     gender: "male",
     pitch: 0.8,
     rate: 0.9,
-    scripts: {
-      hi: "नमस्ते, मैं लोकल पुलिस पेट्रोल यूनिट से इंस्पेक्टर शर्मा बोल रहा हूँ। हम आपकी लाइव जीपीएस लोकेशन ट्रैक कर रहे हैं। फोन पर बने रहें और रोशनी वाली मुख्य सड़क की तरफ आएं, हमारी गाड़ी पास ही है।",
-      hinglish: "Namaste, main local police patrol unit se Inspector Sharma bol raha hoon. Hum aapki live GPS location track kar rahe hain. Phone par bane rahen aur main road ki taraf aayen, patrol gaadi paas hi hai.",
-      en: "Hello, this is Inspector Sharma from the local police patrol unit. We are tracking your live GPS coordinates. Stay on the line and walk towards the well-lit main road, our patrol vehicle is right nearby.",
-      pa: "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, ਮੈਂ ਲੋਕਲ ਪੁਲਿਸ ਪੈਟਰੋਲ ਯੂਨਿਟ ਤੋਂ ਇੰਸਪੈਕਟਰ ਸ਼ਰਮਾ ਬੋਲ ਰਿਹਾ ਹਾਂ। ਅਸੀਂ ਤੁਹਾਡੀ ਲਾਈਵ ਲੋਕੇਸ਼ਨ ਟ੍ਰੈਕ ਕਰ ਰਹੇ ਹਾਂ, ਮੇਨ ਰੋਡ ਵੱਲ ਆਓ, ਸਾਡੀ ਗੱਡੀ ਨੇੜੇ ਹੀ ਹੈ।",
-      kn: "ನಮಸ್ಕಾರ, ನಾನು ಸ್ಥಳೀಯ ಪೊಲೀಸ್ ಗಸ್ತು ಪಡೆಯಿಂದ ಇನ್ಸ್‌ಪೆಕ್ಟರ್ ಶರ್ಮಾ ಮಾತನಾಡುತ್ತಿದ್ದೇನೆ. ನಾವು ನಿಮ್ಮ ಲೈವ್ ಜಿಪಿಎಸ್ ಟ್ರ್ಯಾಕ್ ಮಾಡುತ್ತಿದ್ದೇವೆ. ಬೆಳಕಿರುವ ಮುಖ್ಯ ರಸ್ತೆ ಕಡೆ ಬನ್ನಿ, ನಮ್ಮ ವಾಹನ ಹತ್ತಿರದಲ್ಲೇ ಇದೆ."
-    },
-    script: "नमस्ते, मैं लोकल पुलिस पेट्रोल यूनिट से इंस्पेक्टर शर्मा बोल रहा हूँ। हम आपकी लाइव जीपीएस लोकेशन ट्रैक कर रहे हैं। फोन पर बने रहें और रोशनी वाली मुख्य सड़क की तरफ आएं, हमारी गाड़ी पास ही है।"
+    langCode: "en-IN",
+    script: "Namaste, main local police patrol unit se Inspector Sharma bol raha hoon. Hum aapki live GPS location track kar rahe hain. Phone par bane rahen aur main road ki taraf aayen, patrol gaadi paas hi hai."
   },
   mom: {
     name: "Mom",
@@ -184,14 +161,8 @@ export const CALLER_SCRIPTS = {
     gender: "female",
     pitch: 1.12,
     rate: 0.94,
-    scripts: {
-      hi: "अरे बेटा, कहाँ तक पहुँचे? मैं और तुम्हारे भैया गेट पर ही खड़े होकर इंतज़ार कर रहे हैं। चलते-चलते मुझसे बात करते रहो, हम तुम्हें सामने से आते हुए देख रहे हैं।",
-      hinglish: "Arre beta, kahan tak pahunche? Main aur tumhare bhaiya gate par hi khade hokar wait kar rahe hain. Chalte-chalte mujhse baat karte raho, hum dekh rahe hain.",
-      en: "Hello beta, where have you reached? Your brother and I are already waiting right at the gate. Keep talking to me while you walk, we can see you coming.",
-      pa: "ਹਾਂਜੀ ਬੇਟਾ, ਕਿੱਥੇ ਕੁ ਪਹੁੰਚੇ? ਮੈਂ ਤੇ ਤੇਰਾ ਭਰਾ ਗੇਟ ਉੱਤੇ ਹੀ ਖੜ੍ਹੇ ਉਡੀਕ ਕਰ ਰਹੇ ਹਾਂ। ਤੁਰਦੇ-ਤੁਰਦੇ ਮੇਰੇ ਨਾਲ ਗੱਲ ਕਰਦੇ ਰਹੋ, ਅਸੀਂ ਤੈਨੂੰ ਦੇਖ ਰਹੇ ਹਾਂ।",
-      kn: "ಹಲೋ ಮಗು, ಎಲ್ಲಿಯವರೆಗೆ ಬಂದಿದ್ದೀಯಾ? ನಾನು ಮತ್ತು ನಿನ್ನ ಅಣ್ಣ ಗೇಟ್ ಹತ್ತಿರವೇ ಕಾಯುತ್ತಿದ್ದೇವೆ. ನಡೆಯುತ್ತಾ ನನ್ನೊಂದಿಗೆ ಮಾತನಾಡುತ್ತಿರು, ನಾವು ನಿನ್ನನ್ನು ನೋಡುತ್ತಿದ್ದೇವೆ."
-    },
-    script: "अरे बेटा, कहाँ तक पहुँचे? मैं और तुम्हारे भैया गेट पर ही खड़े होकर इंतज़ार कर रहे हैं। चलते-चलते मुझसे बात करते रहो, हम तुम्हें सामने से आते हुए देख रहे हैं।"
+    langCode: "en-IN",
+    script: "Arre beta, kahan tak pahunche? Main aur tumhare bhaiya gate par hi khade hokar wait kar rahe hain. Chalte-chalte mujhse baat karte raho, hum tumhe dekh rahe hain."
   },
   friend: {
     name: "Rachit (Friend)",
@@ -200,23 +171,17 @@ export const CALLER_SCRIPTS = {
     gender: "male",
     pitch: 0.96,
     rate: 0.96,
-    scripts: {
-      hi: "अरे भाई, मैं बिल्कुल मेट्रो स्टेशन के बाहर ही खड़ा हूँ। बस सीधे लाइट की तरफ चलते आओ, मैं यहीं से हाथ हिला रहा हूँ, एक मिनट में पहुँच जाओगे!",
-      hinglish: "Arre yaar, main bilkul metro station exit ke paas hi khada hoon. Bas seedhe light ki taraf chalte aao, main yahin se wave kar raha hoon!",
-      en: "Hey! I am standing right outside the metro station exit. Just keep walking straight towards the lights, I am waving at you right now!",
-      pa: "ਓਏ ਯਾਰ, ਮੈਂ ਬਿਲਕੁਲ ਮੈਟਰੋ ਸਟੇਸ਼ਨ ਦੇ ਬਾਹਰ ਹੀ ਖੜ੍ਹਾ ਹਾਂ। ਬਸ ਸਿੱਧਾ ਲਾਈਟਾਂ ਵੱਲ ਤੁਰਿਆ ਆ, ਮੈਂ ਇੱਥੋਂ ਹੀ ਹੱਥ ਹਿਲਾ ਰਿਹਾ ਹਾਂ!",
-      kn: "ಹೇ, ನಾನು ಮೆಟ್ರೋ ಸ್ಟೇಷನ್ ಎಕ್ಸಿಟ್ ಹತ್ತಿರವೇ ನಿಂತಿದ್ದೇನೆ. ನೇರವಾಗಿ ಬೆಳಕಿನ ಕಡೆ ನಡೆಯುತ್ತಾ ಬಾ, ನಾನು ಇಲ್ಲೇ ಕೈ ಬೀಸುತ್ತಿದ್ದೇನೆ!"
-    },
-    script: "अरे भाई, मैं बिल्कुल मेट्रो स्टेशन के बाहर ही खड़ा हूँ। बस सीधे लाइट की तरफ चलते आओ, मैं यहीं से हाथ हिला रहा हूँ, एक मिनट में पहुँच जाओगे!"
+    langCode: "en-IN",
+    script: "Arre yaar, main bilkul metro station exit ke paas hi khada hoon. Bas seedhe light ki taraf chalte aao, main yahin se wave kar raha hoon!"
   }
 };
 
 /**
- * Find the most suitable Indian voice for caller persona and language
+ * Find the most suitable Indian voice for caller persona
  * @param {string} gender - 'male' | 'female'
- * @param {string} targetLang - BCP-47 tag like 'hi-IN', 'en-IN', 'pa-IN', 'kn-IN'
+ * @param {string} targetLang - BCP-47 tag (default 'en-IN')
  */
-function findBestVoice(gender, targetLang = 'hi-IN') {
+function findBestVoice(gender, targetLang = 'en-IN') {
   if (!availableVoices.length && typeof window !== 'undefined' && 'speechSynthesis' in window) {
     availableVoices = window.speechSynthesis.getVoices() || [];
   }
@@ -280,7 +245,7 @@ export function speakCallerDialogue(callerOrText, onStart, onEnd) {
   let pitch = 1.0;
   let rate = 0.92;
   let gender = 'male';
-  let targetLang = 'hi-IN';
+  let targetLang = 'en-IN';
 
   if (typeof callerOrText === 'string') {
     text = callerOrText;
