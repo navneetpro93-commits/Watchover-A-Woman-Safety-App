@@ -19,9 +19,6 @@ WatchOver combines essential safety features with thoughtful functionality, incl
 Our mission is to contribute to a safer India where women can feel more confident, prepared, and supported.
 
 ## ✨ Features
-
-### Currently Implemented
-
 - **Safety Tips:** Access useful safety information and awareness tips.
 - **Emergency Contacts:** Manage important emergency contact information.
 - **Safety Kits:** Explore safety-related products at reasonable prices.
@@ -33,17 +30,11 @@ Our mission is to contribute to a safer India where women can feel more confiden
 - **Context API:** Shares relevant application state across components.
 - **Reusable Components and Props:** Supports component-based development and data sharing.
 - **Responsive and Structured UI:** Organizes the application into accessible pages and reusable components.
-
-### 🚀 Future Enhancements
-
-We plan to expand WatchOver with the following features:
-
 - **Live GPS Tracking:** Enable location sharing to support emergency assistance.
 - **Nearby Police Stations:** Help users identify police stations near their current location.
-- **Nearby Emergency Contacts:** Explore ways to identify and connect with relevant emergency resources based on location.
-- **Enhanced Emergency Assistance:** Improve how users access safety resources during emergencies.
-
-*These are planned enhancements and should not be considered fully implemented until they are developed and tested.*
+- Fake Call
+- Safety Kit
+- Successfully deployed on Vercel and tested.
 
 ## 🛠️ Technology Stack
 
