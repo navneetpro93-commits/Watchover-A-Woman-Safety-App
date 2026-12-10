@@ -10,10 +10,12 @@ import {
   Play, 
   CheckCircle2, 
   HelpCircle,
-  Radio
+  Radio,
+  Globe2
 } from 'lucide-react';
 import { 
   CALLER_SCRIPTS, 
+  VOICE_LANGUAGES,
   speakCallerDialogue, 
   stopCallerDialogue,
   unlockAudio 
@@ -24,12 +26,13 @@ import { useToast } from '../context/ToastContext';
 /**
  * FakeCallTrigger Component
  * Control panel to configure, schedule, and trigger a simulated incoming phone call.
- * Offers customizable caller identities and countdown timers (Instant, 10s, 30s, 60s).
+ * Offers customizable caller identities, Indian voice languages, and countdown timers (Instant, 10s, 30s, 60s).
  */
 function FakeCallTrigger() {
   const { showToast } = useToast();
 
   const [selectedCallerKey, setSelectedCallerKey] = useState('police');
+  const [voiceLang, setVoiceLang] = useState('hi');
   const [delaySeconds, setDelaySeconds] = useState(0);
   const [isScheduled, setIsScheduled] = useState(false);
   const [countdownRemaining, setCountdownRemaining] = useState(0);
@@ -44,7 +47,13 @@ function FakeCallTrigger() {
     { label: '60s Delay', value: 60 }
   ];
 
-  const currentCaller = CALLER_SCRIPTS[selectedCallerKey] || CALLER_SCRIPTS.police;
+  const baseCaller = CALLER_SCRIPTS[selectedCallerKey] || CALLER_SCRIPTS.police;
+  const activeLangMeta = VOICE_LANGUAGES.find((l) => l.id === voiceLang) || VOICE_LANGUAGES[0];
+  const currentCaller = {
+    ...baseCaller,
+    script: (baseCaller.scripts && baseCaller.scripts[voiceLang]) || baseCaller.script,
+    langCode: activeLangMeta.langCode
+  };
 
   // Cleanup timers & audio on unmount
   useEffect(() => {
@@ -196,10 +205,38 @@ function FakeCallTrigger() {
         </div>
       </div>
 
-      {/* 2. Timer Presets */}
+      {/* 2. Voice Language Selection */}
       <div className="trigger-section">
         <label className="trigger-section-label">
-          <Clock size={16} /> 2. Choose Delay Countdown
+          <Globe2 size={16} /> 2. Select Indian Voice Language
+        </label>
+        <div className="timer-presets-row">
+          {VOICE_LANGUAGES.map((lang) => {
+            const isSelected = voiceLang === lang.id;
+            return (
+              <button
+                key={lang.id}
+                type="button"
+                className={`timer-preset-btn ${isSelected ? 'active' : ''}`}
+                onClick={() => {
+                  stopCallerDialogue();
+                  setIsTestingVoice(false);
+                  setVoiceLang(lang.id);
+                }}
+                disabled={isScheduled}
+              >
+                <Globe2 size={14} />
+                <span>{lang.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 3. Timer Presets */}
+      <div className="trigger-section">
+        <label className="trigger-section-label">
+          <Clock size={16} /> 3. Choose Delay Countdown
         </label>
         <div className="timer-presets-row">
           {timerPresets.map((preset) => {
