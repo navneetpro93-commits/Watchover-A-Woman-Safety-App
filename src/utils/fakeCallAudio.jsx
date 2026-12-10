@@ -147,14 +147,14 @@ export const CALLER_SCRIPTS = {
     name: "Inspector Sharma (Dispatch)",
     number: "112 Emergency Patrol",
     avatarBg: "#831843",
-    gender: "male",
+    gender: "Male",
     pitch: 0.78,
     rate: 0.88,
     script: "Hello, this is Inspector Sharma from the local police patrol unit. We are monitoring your GPS route coordinates. Stay on the line and head towards the well-lit junction, patrol vehicle is nearby."
   },
   mom: {
     name: "Mom",
-    number: "+91 98765 43210",
+    number: "+91 9588750469",
     avatarBg: "#701a75",
     gender: "female",
     pitch: 1.15,
@@ -162,10 +162,10 @@ export const CALLER_SCRIPTS = {
     script: "Hello beta, where have you reached? Your brother and I are already at the gate waiting. Keep talking to me while you walk, we can see you coming."
   },
   friend: {
-    name: "Sneha (Friend)",
-    number: "+91 97110 98765",
+    name: "Rachit (Friend)",
+    number: "+91 94640 76265" ,
     avatarBg: "#065f46",
-    gender: "female",
+    gender: "Male",
     pitch: 1.25,
     rate: 1.0,
     script: "Hey! I am standing right next to the metro station exit. Just keep walking straight toward the light, I am waving at you right now!"
