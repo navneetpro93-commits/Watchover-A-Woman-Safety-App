@@ -4,6 +4,8 @@
  * and Web Speech API dialogue simulator.
  */
 import inspectorSharmaVoice from '../assets/inspector_sharma_voice.webm';
+import momVoice from '../assets/mom_voice.webm';
+import dadVoice from '../assets/dad_voice.webm';
 
 // Ringtone oscillator controller
 let audioCtx = null;
@@ -144,6 +146,7 @@ export const CALLER_SCRIPTS = {
     pitch: 0.85,
     rate: 0.92,
     langCode: "en-IN",
+    audioUrl: dadVoice,
     script: "Haan beta, kahan pahunche ho? Main main road pe car leke bahar khada hoon. Apni live location bhejo aur jaldi bahar aao, main yahin se dekh raha hoon."
   },
   police: {
@@ -165,10 +168,11 @@ export const CALLER_SCRIPTS = {
     pitch: 1.12,
     rate: 0.94,
     langCode: "en-IN",
+    audioUrl: momVoice,
     script: "Arre beta, kahan tak pahunche? Main aur tumhare bhaiya gate par hi khade hokar wait kar rahe hain. Chalte-chalte mujhse baat karte raho, hum tumhe dekh rahe hain."
   },
   friend: {
-    name: "Rachit (Friend)",
+    name: "Rachit",
     number: "+91 94640 76265",
     avatarBg: "#065f46",
     gender: "male",
