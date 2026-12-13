@@ -1,15 +1,17 @@
 /**
  * Fake Call Audio & Speech Synthesis Engine
- * Provides native Web Audio API ringtone generator and bulletproof Web Speech API dialogue simulator.
- * Solves Chromium / Safari voice loading, garbage collection, and pause bugs.
+ * Provides native Web Audio API ringtone generator, custom recorded audio clip playback,
+ * and Web Speech API dialogue simulator.
  */
+import inspectorSharmaVoice from '../assets/inspector_sharma_voice.webm';
 
 // Ringtone oscillator controller
 let audioCtx = null;
 let ringInterval = null;
 let activeOscillators = [];
 
-// Speech synthesis references (persisted globally to prevent Chromium GC bug)
+// Active recorded voice clip & speech synthesis references
+let activeAudioClip = null;
 let activeUtterance = null;
 let availableVoices = [];
 
@@ -152,6 +154,7 @@ export const CALLER_SCRIPTS = {
     pitch: 0.8,
     rate: 0.9,
     langCode: "en-IN",
+    audioUrl: inspectorSharmaVoice,
     script: "Namaste, main local police patrol unit se Inspector Sharma bol raha hoon. Hum aapki live GPS location track kar rahe hain. Phone par bane rahen aur main road ki taraf aayen, patrol gaadi paas hi hai."
   },
   mom: {
@@ -234,6 +237,41 @@ function findBestVoice(gender, targetLang = 'en-IN') {
  * @param {Function} onEnd - Callback when speech finishes
  */
 export function speakCallerDialogue(callerOrText, onStart, onEnd) {
+  stopCallerDialogue();
+
+  // Play recorded audio clip if caller provides one (e.g., Inspector Sharma)
+  if (callerOrText && typeof callerOrText === 'object' && callerOrText.audioUrl) {
+    try {
+      const audio = new Audio(callerOrText.audioUrl);
+      audio.volume = 1.0;
+      activeAudioClip = audio;
+
+      audio.onended = () => {
+        activeAudioClip = null;
+        if (onEnd) onEnd();
+      };
+
+      audio.onerror = () => {
+        activeAudioClip = null;
+        if (onEnd) onEnd();
+      };
+
+      audio.play()
+        .then(() => {
+          if (onStart) onStart();
+        })
+        .catch((err) => {
+          console.warn('Recorded caller audio playback error:', err);
+          activeAudioClip = null;
+          if (onEnd) onEnd();
+        });
+      return;
+    } catch (err) {
+      console.warn('Failed to load recorded caller audio:', err);
+      activeAudioClip = null;
+    }
+  }
+
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     if (onStart) onStart();
     if (onEnd) onEnd();
@@ -329,6 +367,14 @@ export function speakCallerDialogue(callerOrText, onStart, onEnd) {
  * Stop any active caller dialogue
  */
 export function stopCallerDialogue() {
+  if (activeAudioClip) {
+    try {
+      activeAudioClip.pause();
+      activeAudioClip.currentTime = 0;
+    } catch (_) {}
+    activeAudioClip = null;
+  }
+
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     try {
       window.speechSynthesis.cancel();

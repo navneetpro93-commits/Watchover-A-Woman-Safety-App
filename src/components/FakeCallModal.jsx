@@ -40,7 +40,7 @@ function FakeCallModal({ isOpen, caller, onClose }) {
 
   const durationTimerRef = useRef(null);
 
-  // Handle incoming call ringtone lifecycle
+  // Reset state & stop all audio when modal closes or unmounts
   useEffect(() => {
     if (!isOpen) {
       stopRingtone();
@@ -49,18 +49,25 @@ function FakeCallModal({ isOpen, caller, onClose }) {
       setDuration(0);
       setIsSpeaking(false);
       if (durationTimerRef.current) clearInterval(durationTimerRef.current);
-      return;
-    }
-
-    // Play ringing sound on incoming
-    if (callState === 'ringing') {
-      startRingtone();
     }
 
     return () => {
       stopRingtone();
       stopCallerDialogue();
       if (durationTimerRef.current) clearInterval(durationTimerRef.current);
+    };
+  }, [isOpen]);
+
+  // Handle incoming call ringtone lifecycle only while ringing
+  useEffect(() => {
+    if (isOpen && callState === 'ringing') {
+      startRingtone();
+    } else {
+      stopRingtone();
+    }
+
+    return () => {
+      stopRingtone();
     };
   }, [isOpen, callState]);
 
