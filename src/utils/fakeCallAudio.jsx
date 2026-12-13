@@ -6,6 +6,7 @@
 import inspectorSharmaVoice from '../assets/inspector_sharma_voice.webm';
 import momVoice from '../assets/mom_voice.webm';
 import dadVoice from '../assets/dad_voice.webm';
+import rachitVoice from '../assets/rachit_voice.webm';
 
 // Ringtone oscillator controller
 let audioCtx = null;
@@ -179,6 +180,7 @@ export const CALLER_SCRIPTS = {
     pitch: 0.96,
     rate: 0.96,
     langCode: "en-IN",
+    audioUrl: rachitVoice,
     script: "Arre yaar, main bilkul metro station exit ke paas hi khada hoon. Bas seedhe light ki taraf chalte aao, main yahin se wave kar raha hoon!"
   }
 };
