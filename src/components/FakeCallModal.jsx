@@ -167,35 +167,6 @@ function FakeCallModal({ isOpen, caller, onClose }) {
             {callState === 'ringing' ? 'Incoming Mobile Call...' : formatTime(duration)}
           </p>
           <span className="fake-caller-number">{caller.number}</span>
-
-          {/* Active Speaking Indicator */}
-          {callState === 'connected' && (
-            <>
-              <div className={`speaking-status-pill ${isSpeaking ? 'active-speaking' : ''}`}>
-                <span className="pulse-dot"></span>
-                {isSpeaking ? 'Caller Speaking Voice...' : 'Voice Dialogue Ready'}
-              </div>
-
-              {/* In-Call Live Transcript & Replay Speech Button */}
-              <div className="in-call-transcript-card">
-                <div className="transcript-header">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Volume2 size={14} className={isSpeaking ? 'transcript-speaker-active' : ''} />
-                    <span>Caller Voice:</span>
-                  </div>
-                  <button 
-                    type="button" 
-                    className="replay-speech-btn"
-                    onClick={handleReplayDialogue}
-                    title="Tap to speak dialogue again"
-                  >
-                    🔊 Speak Again
-                  </button>
-                </div>
-                <p className="transcript-quote">"{caller.script}"</p>
-              </div>
-            </>
-          )}
         </div>
 
         {/* Connected In-Call Action Grid */}
