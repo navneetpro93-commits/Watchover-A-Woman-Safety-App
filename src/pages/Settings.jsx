@@ -542,29 +542,29 @@ function Settings({ user, onUpdateUser, darkMode, onToggleDarkMode }) {
                       <p>{t.settings.langKnDesc || 'ಎಲ್ಲಾ ಪುಟಗಳು ಮತ್ತು ಸಾಧನಗಳಿಗಾಗಿ ಕನ್ನಡ ಇಂಟರ್ಫೇಸ್.'}</p>
                     </label>
 
-                    {/* Marathi */}
+                    {/* English (American) */}
                     <label 
-                      className={`theme-radio-card ${language === 'mr' ? 'selected' : ''}`}
-                      onClick={() => setLanguage('mr')}
+                      className={`theme-radio-card ${language === 'us' ? 'selected' : ''}`}
+                      onClick={() => setLanguage('us')}
                     >
                       <div className="radio-card-top">
                         <input
                           type="radio"
                           name="languageChoice"
-                          value="mr"
-                          checked={language === 'mr'}
-                          onChange={() => setLanguage('mr')}
+                          value="us"
+                          checked={language === 'us'}
+                          onChange={() => setLanguage('us')}
                           className="theme-radio-input"
                         />
                         <div className="radio-icon-box light-box" style={{ fontSize: '1.4rem' }}>
-                          🪔
+                          🇺🇸
                         </div>
-                        {language === 'mr' && (
+                        {language === 'us' && (
                           <span className="selected-check-badge"><Check size={14} /> {t.settings.activeBadge}</span>
                         )}
                       </div>
-                      <h4>{t.settings.langMrTitle || 'मराठी (Marathi)'}</h4>
-                      <p>{t.settings.langMrDesc || 'सर्व पृष्ठे, मार्गदर्शक आणि सुरक्षा साधनांसाठी मराठी इंटरफेस.'}</p>
+                      <h4>{t.settings.langUsTitle || 'English (American)'}</h4>
+                      <p>{t.settings.langUsDesc || 'American English interface for all pages, guides, and emergency tools.'}</p>
                     </label>
 
                     {/* Rajasthani */}
