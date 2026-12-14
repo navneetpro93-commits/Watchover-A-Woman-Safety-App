@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { 
-  ArrowLeft, 
   Mic, 
   ShieldCheck, 
   FolderLock, 
@@ -33,15 +31,6 @@ function AudioVault() {
       {/* Header Banner */}
       <div className="tips-header text-center">
         <div className="container">
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-            <Link 
-              to="/services" 
-              className="back-link-btn" 
-              style={{ textDecoration: 'none', color: 'var(--primary)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-            >
-              <ArrowLeft size={16} /> Back to Services
-            </Link>
-          </div>
           <h1 className="section-title">Stealth Audio Evidence Vault</h1>
           <p className="section-subtitle">
             Discreetly capture ambient conversations and threats. Saved directly to on-device memory with zero cloud transmission.
