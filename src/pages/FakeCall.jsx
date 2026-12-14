@@ -1,6 +1,5 @@
 import React from 'react';
-import { PhoneCall, ShieldCheck, ArrowLeft, AlertCircle, Compass, Lock, Zap } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { PhoneCall, ShieldCheck, AlertCircle, Compass, Lock, Zap } from 'lucide-react';
 import FakeCallTrigger from '../components/FakeCallTrigger';
 import { useLanguage } from '../utils/useLanguage';
 
@@ -17,11 +16,6 @@ function FakeCall() {
       {/* Header Banner */}
       <div className="tips-header text-center">
         <div className="container">
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-            <Link to="/services" className="back-link-btn" style={{ textDecoration: 'none', color: 'var(--primary)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <ArrowLeft size={16} /> Back to Services
-            </Link>
-          </div>
           <h1 className="section-title">Fake Call Escape Simulator</h1>
           <p className="section-subtitle">
             Trigger a realistic incoming phone call with ringtone audio and spoken dialogue to create a natural, safe exit.
