@@ -51,6 +51,34 @@ function SafetyTips() {
       { id: 10, title: "ਕੈਬ ਅਤੇ ਡਰਾਈਵਰ ਦੇ ਵੇਰਵੇ ਜਾਂਚੋ", description: "ਕਿਸੇ ਵੀ ਕੈਬ ਵਿੱਚ ਬੈਠਣ ਤੋਂ ਪਹਿਲਾਂ ਐਪ ਨਾਲ ਗੱਡੀ ਦਾ ਨੰਬਰ ਅਤੇ ਡਰਾਈਵਰ ਦੇ ਵੇਰਵੇ ਮਿਲਾਓ, ਅਤੇ ਜਾਂਚੋ ਕਿ ਚਾਈਲਡ ਲੌਕ ਬੰਦ ਹੋਵੇ।" },
       { id: 11, title: "ਦਰਵਾਜ਼ੇ ਅਤੇ ਪ੍ਰਵੇਸ਼ ਦੁਆਰ ਸੁਰੱਖਿਅਤ ਰੱਖੋ", description: "ਘਰ ਜਾਂ ਗੱਡੀ ਵਿੱਚ ਦਾਖਲ ਹੋਣ ਤੋਂ ਤੁਰੰਤ ਬਾਅਦ ਦਰਵਾਜ਼ੇ ਲੌਕ ਕਰੋ ਅਤੇ ਖੋਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ ਪੀਪਹੋਲ ਜਾਂ ਇੰਟਰਕੌਮ ਰਾਹੀਂ ਵਿਅਕਤੀ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।" },
       { id: 12, title: "ਰਸਤੇ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਥਾਵਾਂ ਦੀ ਪਛਾਣ ਰੱਖੋ", description: "ਆਪਣੇ ਰੋਜ਼ਾਨਾ ਰਸਤੇ 'ਤੇ 24 ਘੰਟੇ ਖੁੱਲ੍ਹੇ ਰਹਿਣ ਵਾਲੇ ਮੈਡੀਕਲ ਸਟੋਰ, ਹਸਪਤਾਲ, ਪੁਲਿਸ ਬੂਥ ਅਤੇ ਭੀੜ ਵਾਲੀਆਂ ਦੁਕਾਨਾਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਰੱਖੋ।" }
+    ],
+    es: [
+      { id: 1, title: "Mantente Atenta a Tu Entorno", description: "Evita distracciones como usar auriculares a volumen alto o mirar continuamente el teléfono al caminar por zonas desconocidas o tranquilas." },
+      { id: 2, title: "Mantén Tu Teléfono Cargado", description: "Asegúrate siempre de tener suficiente batería en el móvil y lleva una batería portátil cuando salgas por períodos largos." },
+      { id: 3, title: "Comparte los Detalles del Viaje", description: "Al tomar un taxi o transporte público de noche, comparte tu ubicación en tiempo real o los datos del vehículo con un familiar o amigo de confianza." },
+      { id: 4, title: "Confía en Tu Instinto", description: "Si un lugar, persona o situación te resulta incómoda o insegura, sal de inmediato y dirígete a un espacio público bien iluminado y concurrido." },
+      { id: 5, title: "Protege Tus Datos en Línea", description: "Evita publicar tu ubicación en tiempo real o rutinas diarias de manera pública en redes sociales para cuidar tu privacidad digital." },
+      { id: 6, title: "Ten Listos los Contactos de Emergencia", description: "Guarda números de emergencia en marcación rápida y familiarízate con los accesos rápidos de seguridad de tu teléfono." },
+      { id: 7, title: "Planifica Tus Rutas con Anticipación", description: "Antes de ir a lugares nuevos, revisa opciones de transporte seguras, calles bien iluminadas y paradas cercanas." },
+      { id: 8, title: "Camina con Seguridad y Firmeza", description: "Mantén una postura segura y lenguaje corporal claro. La firmeza suele disuadir la atención no deseada en lugares públicos." },
+      { id: 9, title: "Lleva una Alarma Personal de Seguridad", description: "Guarda un silbato potente, alarma personal o herramienta autorizada de autodefensa en un bolsillo de fácil acceso." },
+      { id: 10, title: "Verifica los Datos del Vehículo y Conductor", description: "Antes de subir a un taxi o viaje compartido, comprueba la matrícula y los datos del conductor en la app y verifica que el seguro infantil esté desactivado." },
+      { id: 11, title: "Asegura Puertas y Accesos", description: "Cierra con llave de inmediato al entrar a tu casa o vehículo y confirma siempre quién llama antes de abrir la puerta." },
+      { id: 12, title: "Identifica Puntos Seguros en Tu Ruta", description: "Ubica farmacias 24 horas, hospitales, puestos policiales y tiendas concurridas a lo largo de tu trayecto diario para pedir ayuda si la necesitas." }
+    ],
+    raj: [
+      { id: 1, title: "आस-पास रा माहौल सूं चौकन्ना रहो", description: "अणजाण या सूनसान जगहां चालता टेम तेज आवाज में हेडफोन लगावणो या लगातार फोन देखणो टालो।" },
+      { id: 2, title: "आपरौ फोन हमेसा चार्ज राखो", description: "बारै निकलता टेम पक्को करो कै थारै फोन में पूरी बैटरी है अर लंबा सफर में पावर बैंक सागै राखो।" },
+      { id: 3, title: "सफर री जाणकारी साझा करो", description: "रात रा कैब या बस सूं सफर करता टेम भरोसेमंद घरवाळां या दोस्तों सागै आपरी लाइव लोकेशन शेयर करो।" },
+      { id: 4, title: "आपरा मन री आवाज पर भरोसो करो", description: "जे कोई जगाह, मिनख या हालत असुरक्षित लागै तो तुरंत उठै सूं हट'र उजास अर भीड़भाड़ आळी जगाह जाओ।" },
+      { id: 5, title: "ऑनलाइन निजी डेटा सुरक्षित राखो", description: "डिजिटल गोपनीयता राखण खातर सोशल मीडिया पर आपरी लाइव लोकेशन या रोज री दिनचर्या शेयर मत करो।" },
+      { id: 6, title: "इमरजेंसी नंबर तुरंत तैयार राखो", description: "इमरजेंसी हेल्पलाइन नंबरां नै स्पीड डायल पर सेव राखो अर फोन रा सुरक्षा फीचर चलावणो सीखो।" },
+      { id: 7, title: "रस्ता री पेहला सूं योजना बणाओ", description: "नयी जगाह जावण सूं पेहला सुरक्षित सवारी रा विकल्प, उजास आळा रस्ता अर नजदीकी बस स्टैंड देख ल्यो।" },
+      { id: 8, title: "हिम्मत अर भरोसे सूं चलो", description: "पूरा आत्मविश्वास सागै चलो अर मजबूत हावभाव राखो। दृढ़ता सूं अणचाह्यो ध्यान टळै है।" },
+      { id: 9, title: "निजी सुरक्षा अलार्म सागै राखो", description: "संकट रा टेम फटाफट काम लेवण खातर तेज सीटी, सुरक्षा अलार्म या अधिकृत पेपर स्प्रे हाथ लागती जेब में राखो।" },
+      { id: 10, title: "कैब अर ड्राइवर री जाणकारी जांचो", description: "किसी भी कैब में बैठण सूं पेहला ऐप सूं गाड़ी रो नंबर अर ड्राइवर री जाणकारी मिलाओ, अर चाइल्ड लॉक बंद राखो।" },
+      { id: 11, title: "दरवाजा अर अंदर आवण रा रास्ता बंद राखो", description: "घर या गाड़ी में घुसतां ही तुरंत दरवाजा लॉक करो अर खोलण सूं पेहला पीपहोल या इंटरकॉम सूं पक्को करो।" },
+      { id: 12, title: "रस्ता में सुरक्षित जगहां री पिछाण राखो", description: "आपरा रोज रा रस्ता पर 24 घंटा खुलण आळी दवाई री दुकान, अस्पताल, पुलिस चौकी अर भीड़ आळी दुकानां रो ध्यान राखो।" }
     ]
   };
 

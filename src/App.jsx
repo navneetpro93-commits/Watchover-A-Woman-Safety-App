@@ -75,6 +75,7 @@ function App() {
       emergencyContacts: Array.isArray(userData.emergencyContacts) ? userData.emergencyContacts : [],
       notifications: userData.notifications !== undefined ? userData.notifications : true,
       locationPermission: userData.locationPermission !== undefined ? userData.locationPermission : true,
+      avatarImage: userData.avatarImage || '',
       createdAt: userData.createdAt || new Date().toISOString()
     };
     setUser(activeUser);
@@ -226,7 +227,7 @@ function App() {
             path="/profile" 
             element={
               <ProtectedRoute isAuthenticated={isAuthenticated}>
-                <Profile user={user} onLogout={handleLogout} />
+                <Profile user={user} onUpdateUser={handleUpdateUser} onLogout={handleLogout} />
               </ProtectedRoute>
             } 
           />

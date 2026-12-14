@@ -235,22 +235,25 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 80px;
+    height: 78px;
     width: 100%;
-    max-width: 1320px;
-    gap: 12px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+    gap: 16px;
 }
 
 .navbar-logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     text-decoration: none;
+    flex-shrink: 0;
 }
 
 .navbar-logo-img-wrapper {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border-radius: 12px;
     overflow: hidden;
     display: flex;
@@ -306,7 +309,7 @@ a {
 }
 
 .navbar-brand-text {
-    font-size: 1.55rem;
+    font-size: 1.45rem;
     font-weight: 800;
     color: var(--secondary);
     letter-spacing: -0.5px;
@@ -339,17 +342,24 @@ a {
 
 /* Prominent Pulsing Red SOS Alert Button */
 
+.navbar-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
 .nav-sos-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
     color: #ffffff;
     border: 1px solid #b91c1c;
-    padding: 8px 16px;
+    padding: 7px 14px;
     border-radius: 20px;
     font-weight: 800;
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     letter-spacing: 0.03em;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
@@ -397,8 +407,8 @@ a {
     background-color: var(--bg-main);
     color: var(--secondary);
     border: 1px solid var(--border-color);
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -416,16 +426,19 @@ a {
 .navbar-links {
     display: flex;
     list-style: none;
-    gap: 4px;
+    gap: 6px;
     align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
     flex-wrap: nowrap;
 }
 
 .nav-link {
     font-weight: 700;
-    font-size: 0.86rem;
+    font-size: 0.82rem;
     color: var(--text-main);
-    padding: 7px 9px;
+    padding: 6px 8px;
     border-radius: 8px;
     transition: color 0.2s ease, background-color 0.2s ease;
     white-space: nowrap;
@@ -461,15 +474,16 @@ a {
 .nav-btn-logout {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     background-color: rgba(220, 38, 38, 0.1);
     color: #ef4444;
     font-weight: 700;
-    font-size: 1rem;
-    padding: 10px 20px;
-    border-radius: 10px;
+    font-size: 0.82rem;
+    padding: 6px 12px;
+    border-radius: 8px;
     border: 1px solid rgba(239, 68, 68, 0.3);
     cursor: pointer;
+    white-space: nowrap;
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -1787,10 +1801,65 @@ input:checked+.toggle-slider:before {
     background-color: var(--primary-light);
     color: var(--primary);
     border-radius: 50%;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 16px auto;
+    margin: 0 auto 12px auto;
+}
+
+.profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-photo-input {
+    display: none;
+}
+
+.profile-avatar-error {
+    color: #ef4444;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+}
+
+.profile-avatar-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.profile-avatar-btn,
+.profile-avatar-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-main);
+    color: var(--secondary);
+    transition: all 0.2s ease;
+}
+
+.profile-avatar-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background-color: var(--primary-light);
+}
+
+.profile-avatar-reset-btn:hover {
+    border-color: #ef4444;
+    color: #ef4444;
 }
 
 .profile-name {
@@ -2163,7 +2232,25 @@ input:checked+.toggle-slider:before {
     }
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1360px) {
+    .navbar-container {
+        padding: 0 20px;
+        gap: 12px;
+    }
+    .navbar-links {
+        gap: 4px;
+    }
+    .nav-link {
+        font-size: 0.8rem;
+        padding: 6px 6px;
+    }
+    .nav-btn-logout {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+}
+
+@media (max-width: 1220px) {
     .mobile-menu-btn {
         display: flex;
         align-items: center;
@@ -8341,7 +8428,7 @@ input:checked+.toggle-slider:before {
     display: none;
   }
   .navbar-actions-group {
-    gap: 8px !important;
+    gap: 8px;
   }
   .nav-sos-btn {
     padding: 7px 11px;

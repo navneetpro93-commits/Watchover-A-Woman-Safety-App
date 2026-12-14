@@ -136,7 +136,7 @@ function About({ isAuthenticated }) {
         },
         {
           heading: "Multilingual Internationalization Engine (L61-72)",
-          detail: "useLanguage custom hook supporting 4 regional languages (English, Hindi, Punjabi, and Kannada) with real-time UI synchronization."
+          detail: "useLanguage custom hook supporting 6 languages (English, Hindi, Punjabi, Kannada, Spanish, and Rajasthani) with real-time UI synchronization."
         }
       ]
     }

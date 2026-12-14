@@ -210,7 +210,7 @@ function Navbar({ isAuthenticated, onLogout, darkMode, onToggleDarkMode, onOpenS
         </ul>
 
         {/* Action Controls Suite (Right Wing) */}
-        <div className="navbar-actions-group" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div className="navbar-actions-group">
           {/* Prominent Emergency SOS Distress Button (Available when user has logged in) */}
           {isAuthenticated && (
             <button 
