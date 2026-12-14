@@ -541,6 +541,56 @@ function Settings({ user, onUpdateUser, darkMode, onToggleDarkMode }) {
                       <h4>{t.settings.langKnTitle || 'ಕನ್ನಡ (Kannada)'}</h4>
                       <p>{t.settings.langKnDesc || 'ಎಲ್ಲಾ ಪುಟಗಳು ಮತ್ತು ಸಾಧನಗಳಿಗಾಗಿ ಕನ್ನಡ ಇಂಟರ್ಫೇಸ್.'}</p>
                     </label>
+
+                    {/* Marathi */}
+                    <label 
+                      className={`theme-radio-card ${language === 'mr' ? 'selected' : ''}`}
+                      onClick={() => setLanguage('mr')}
+                    >
+                      <div className="radio-card-top">
+                        <input
+                          type="radio"
+                          name="languageChoice"
+                          value="mr"
+                          checked={language === 'mr'}
+                          onChange={() => setLanguage('mr')}
+                          className="theme-radio-input"
+                        />
+                        <div className="radio-icon-box light-box" style={{ fontSize: '1.4rem' }}>
+                          🪔
+                        </div>
+                        {language === 'mr' && (
+                          <span className="selected-check-badge"><Check size={14} /> {t.settings.activeBadge}</span>
+                        )}
+                      </div>
+                      <h4>{t.settings.langMrTitle || 'मराठी (Marathi)'}</h4>
+                      <p>{t.settings.langMrDesc || 'सर्व पृष्ठे, मार्गदर्शक आणि सुरक्षा साधनांसाठी मराठी इंटरफेस.'}</p>
+                    </label>
+
+                    {/* Rajasthani */}
+                    <label 
+                      className={`theme-radio-card ${language === 'raj' ? 'selected' : ''}`}
+                      onClick={() => setLanguage('raj')}
+                    >
+                      <div className="radio-card-top">
+                        <input
+                          type="radio"
+                          name="languageChoice"
+                          value="raj"
+                          checked={language === 'raj'}
+                          onChange={() => setLanguage('raj')}
+                          className="theme-radio-input"
+                        />
+                        <div className="radio-icon-box light-box" style={{ fontSize: '1.4rem' }}>
+                          🏜️
+                        </div>
+                        {language === 'raj' && (
+                          <span className="selected-check-badge"><Check size={14} /> {t.settings.activeBadge}</span>
+                        )}
+                      </div>
+                      <h4>{t.settings.langRajTitle || 'राजस्थानी (Rajasthani)'}</h4>
+                      <p>{t.settings.langRajDesc || 'सगळा पाना, मार्गदरसण अर सुरक्षा साधना खातर राजस्थानी इंटरफेस.'}</p>
+                    </label>
                   </div>
                 </div>
               )}
