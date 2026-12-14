@@ -542,29 +542,29 @@ function Settings({ user, onUpdateUser, darkMode, onToggleDarkMode }) {
                       <p>{t.settings.langKnDesc || 'ಎಲ್ಲಾ ಪುಟಗಳು ಮತ್ತು ಸಾಧನಗಳಿಗಾಗಿ ಕನ್ನಡ ಇಂಟರ್ಫೇಸ್.'}</p>
                     </label>
 
-                    {/* English (American) */}
+                    {/* Spanish */}
                     <label 
-                      className={`theme-radio-card ${language === 'us' ? 'selected' : ''}`}
-                      onClick={() => setLanguage('us')}
+                      className={`theme-radio-card ${language === 'es' ? 'selected' : ''}`}
+                      onClick={() => setLanguage('es')}
                     >
                       <div className="radio-card-top">
                         <input
                           type="radio"
                           name="languageChoice"
-                          value="us"
-                          checked={language === 'us'}
-                          onChange={() => setLanguage('us')}
+                          value="es"
+                          checked={language === 'es'}
+                          onChange={() => setLanguage('es')}
                           className="theme-radio-input"
                         />
                         <div className="radio-icon-box light-box" style={{ fontSize: '1.4rem' }}>
-                          🇺🇸
+                          🇪🇸
                         </div>
-                        {language === 'us' && (
+                        {language === 'es' && (
                           <span className="selected-check-badge"><Check size={14} /> {t.settings.activeBadge}</span>
                         )}
                       </div>
-                      <h4>{t.settings.langUsTitle || 'English (American)'}</h4>
-                      <p>{t.settings.langUsDesc || 'American English interface for all pages, guides, and emergency tools.'}</p>
+                      <h4>{t.settings.langEsTitle || 'Español (Spanish)'}</h4>
+                      <p>{t.settings.langEsDesc || 'Interfaz en español para todas las páginas, guías y herramientas de seguridad.'}</p>
                     </label>
 
                     {/* Rajasthani */}
