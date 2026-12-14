@@ -1,6 +1,13 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { User, Mail, Phone, PhoneCall, ShieldAlert, ShieldCheck, LogOut, Award, Settings as SettingsIcon } from 'lucide-react';
+import { User, Mail, Phone, PhoneCall, ShieldAlert, ShieldCheck, LogOut, Award, Settings as SettingsIcon, Smile, X } from 'lucide-react';
+
+const FACE_EMOJIS = [
+  '😊', '😄', '😁', '😎', '🥳',
+  '😇', '🤩', '🥰', '😌', '🤗',
+  '🙂', '😉', '🤓', '🧐', '🫡',
+  '👩', '👩‍💼', '👩‍💻', '🧕', '👸'
+];
 
 /**
  * Profile Page Component
@@ -8,10 +15,33 @@ import { User, Mail, Phone, PhoneCall, ShieldAlert, ShieldCheck, LogOut, Award, 
  * 
  * @param {Object} props
  * @param {Object} props.user - User information object
+ * @param {Function} props.onUpdateUser - Callback to persist profile updates
  * @param {Function} props.onLogout - Callback to handle logout
  */
-function Profile({ user, onLogout }) {
+function Profile({ user, onUpdateUser, onLogout }) {
   const navigate = useNavigate();
+  const [selectedEmoji, setSelectedEmoji] = useState(user?.avatarEmoji || '');
+  const [isEmojiPickerOpen, setIsEmojiPickerOpen] = useState(false);
+
+  useEffect(() => {
+    setSelectedEmoji(user?.avatarEmoji || '');
+  }, [user?.avatarEmoji]);
+
+  const handleSelectEmoji = (emoji) => {
+    setSelectedEmoji(emoji);
+    setIsEmojiPickerOpen(false);
+    if (onUpdateUser && user) {
+      onUpdateUser({ ...user, avatarEmoji: emoji });
+    }
+  };
+
+  const handleRemoveEmoji = () => {
+    setSelectedEmoji('');
+    setIsEmojiPickerOpen(false);
+    if (onUpdateUser && user) {
+      onUpdateUser({ ...user, avatarEmoji: '' });
+    }
+  };
 
   const handleLogoutClick = () => {
     if (onLogout) {
@@ -36,8 +66,57 @@ function Profile({ user, onLogout }) {
         <div className="profile-card">
           <div className="profile-header text-center">
             <div className="profile-avatar">
-              <User size={40} />
+              {selectedEmoji ? (
+                <span className="profile-avatar-emoji" role="img" aria-label="Profile face emoji">
+                  {selectedEmoji}
+                </span>
+              ) : (
+                <User size={40} />
+              )}
             </div>
+
+            <div className="profile-emoji-controls">
+              <button
+                type="button"
+                className="profile-emoji-toggle-btn"
+                onClick={() => setIsEmojiPickerOpen((prev) => !prev)}
+              >
+                <Smile size={15} />
+                <span>{selectedEmoji ? 'Change Face Emoji' : 'Add Face Emoji'}</span>
+              </button>
+
+              {selectedEmoji && (
+                <button
+                  type="button"
+                  className="profile-emoji-reset-btn"
+                  onClick={handleRemoveEmoji}
+                  title="Remove face emoji"
+                >
+                  <X size={14} />
+                  <span>Remove</span>
+                </button>
+              )}
+            </div>
+
+            {isEmojiPickerOpen && (
+              <div className="profile-emoji-picker" role="region" aria-label="Face emoji selector">
+                <p className="profile-emoji-picker-label">Choose a face emoji for your profile</p>
+                <div className="profile-emoji-grid">
+                  {FACE_EMOJIS.map((emoji) => (
+                    <button
+                      key={emoji}
+                      type="button"
+                      className={`profile-emoji-option ${selectedEmoji === emoji ? 'active' : ''}`}
+                      onClick={() => handleSelectEmoji(emoji)}
+                      aria-label={`Select ${emoji}`}
+                    >
+                      {emoji}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <h2 className="profile-name">{displayName}</h2>
             <p className="profile-status">
               <ShieldCheck size={16} /> Active Safety Advocate
