@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { User, Mail, Phone, PhoneCall, ShieldAlert, ShieldCheck, LogOut, Award, Settings as SettingsIcon, Smile, X } from 'lucide-react';
+import { User, Mail, Phone, PhoneCall, ShieldAlert, ShieldCheck, LogOut, Award, Settings as SettingsIcon, Smile, Camera, X } from 'lucide-react';
 
 const FACE_EMOJIS = [
   '😊', '😄', '😁', '😎', '🥳',
@@ -8,6 +8,40 @@ const FACE_EMOJIS = [
   '🙂', '😉', '🤓', '🧐', '🫡',
   '👩', '👩‍💼', '👩‍💻', '🧕', '👸'
 ];
+
+/**
+ * Resize an uploaded image to fit cleanly in localStorage as a square-friendly thumbnail.
+ */
+function resizeAvatarImage(file, maxSize = 256) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read image file.'));
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      const img = new Image();
+      img.onerror = () => resolve(dataUrl);
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            resolve(dataUrl);
+            return;
+          }
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.85));
+        } catch {
+          resolve(dataUrl);
+        }
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 /**
  * Profile Page Component
@@ -20,26 +54,58 @@ const FACE_EMOJIS = [
  */
 function Profile({ user, onUpdateUser, onLogout }) {
   const navigate = useNavigate();
+  const fileInputRef = useRef(null);
   const [selectedEmoji, setSelectedEmoji] = useState(user?.avatarEmoji || '');
+  const [avatarImage, setAvatarImage] = useState(user?.avatarImage || '');
   const [isEmojiPickerOpen, setIsEmojiPickerOpen] = useState(false);
+  const [avatarError, setAvatarError] = useState('');
 
   useEffect(() => {
     setSelectedEmoji(user?.avatarEmoji || '');
-  }, [user?.avatarEmoji]);
+    setAvatarImage(user?.avatarImage || '');
+  }, [user?.avatarEmoji, user?.avatarImage]);
 
   const handleSelectEmoji = (emoji) => {
+    setAvatarError('');
     setSelectedEmoji(emoji);
+    setAvatarImage('');
     setIsEmojiPickerOpen(false);
     if (onUpdateUser && user) {
-      onUpdateUser({ ...user, avatarEmoji: emoji });
+      onUpdateUser({ ...user, avatarEmoji: emoji, avatarImage: '' });
     }
   };
 
-  const handleRemoveEmoji = () => {
+  const handlePhotoUpload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      setAvatarError('Please select a valid image file (PNG, JPG, WEBP).');
+      return;
+    }
+
+    try {
+      setAvatarError('');
+      const resizedDataUrl = await resizeAvatarImage(file);
+      setAvatarImage(resizedDataUrl);
+      setSelectedEmoji('');
+      setIsEmojiPickerOpen(false);
+      if (onUpdateUser && user) {
+        onUpdateUser({ ...user, avatarImage: resizedDataUrl, avatarEmoji: '' });
+      }
+    } catch {
+      setAvatarError('Could not load the selected image. Please try another file.');
+    }
+  };
+
+  const handleRemoveAvatar = () => {
+    setAvatarError('');
     setSelectedEmoji('');
+    setAvatarImage('');
     setIsEmojiPickerOpen(false);
     if (onUpdateUser && user) {
-      onUpdateUser({ ...user, avatarEmoji: '' });
+      onUpdateUser({ ...user, avatarEmoji: '', avatarImage: '' });
     }
   };
 
@@ -66,7 +132,13 @@ function Profile({ user, onUpdateUser, onLogout }) {
         <div className="profile-card">
           <div className="profile-header text-center">
             <div className="profile-avatar">
-              {selectedEmoji ? (
+              {avatarImage ? (
+                <img
+                  src={avatarImage}
+                  alt={`${displayName} profile`}
+                  className="profile-avatar-img"
+                />
+              ) : selectedEmoji ? (
                 <span className="profile-avatar-emoji" role="img" aria-label="Profile face emoji">
                   {selectedEmoji}
                 </span>
@@ -75,7 +147,25 @@ function Profile({ user, onUpdateUser, onLogout }) {
               )}
             </div>
 
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handlePhotoUpload}
+              className="profile-photo-input"
+              aria-label="Upload profile picture"
+            />
+
             <div className="profile-emoji-controls">
+              <button
+                type="button"
+                className="profile-emoji-toggle-btn"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Camera size={15} />
+                <span>{avatarImage ? 'Change Photo' : 'Add Photo'}</span>
+              </button>
+
               <button
                 type="button"
                 className="profile-emoji-toggle-btn"
@@ -85,18 +175,24 @@ function Profile({ user, onUpdateUser, onLogout }) {
                 <span>{selectedEmoji ? 'Change Face Emoji' : 'Add Face Emoji'}</span>
               </button>
 
-              {selectedEmoji && (
+              {(avatarImage || selectedEmoji) && (
                 <button
                   type="button"
                   className="profile-emoji-reset-btn"
-                  onClick={handleRemoveEmoji}
-                  title="Remove face emoji"
+                  onClick={handleRemoveAvatar}
+                  title="Remove profile photo or emoji"
                 >
                   <X size={14} />
                   <span>Remove</span>
                 </button>
               )}
             </div>
+
+            {avatarError && (
+              <p className="profile-avatar-error" role="alert">
+                {avatarError}
+              </p>
+            )}
 
             {isEmojiPickerOpen && (
               <div className="profile-emoji-picker" role="region" aria-label="Face emoji selector">
