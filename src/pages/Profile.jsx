@@ -1,13 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { User, Mail, Phone, PhoneCall, ShieldAlert, ShieldCheck, LogOut, Award, Settings as SettingsIcon, Smile, Camera, X } from 'lucide-react';
-
-const FACE_EMOJIS = [
-  '😊', '😄', '😁', '😎', '🥳',
-  '😇', '🤩', '🥰', '😌', '🤗',
-  '🙂', '😉', '🤓', '🧐', '🫡',
-  '👩', '👩‍💼', '👩‍💻', '🧕', '👸'
-];
+import { User, Mail, Phone, PhoneCall, ShieldAlert, ShieldCheck, LogOut, Award, Settings as SettingsIcon, Camera, X } from 'lucide-react';
 
 /**
  * Resize an uploaded image to fit cleanly in localStorage as a square-friendly thumbnail.
@@ -55,25 +48,12 @@ function resizeAvatarImage(file, maxSize = 256) {
 function Profile({ user, onUpdateUser, onLogout }) {
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
-  const [selectedEmoji, setSelectedEmoji] = useState(user?.avatarEmoji || '');
   const [avatarImage, setAvatarImage] = useState(user?.avatarImage || '');
-  const [isEmojiPickerOpen, setIsEmojiPickerOpen] = useState(false);
   const [avatarError, setAvatarError] = useState('');
 
   useEffect(() => {
-    setSelectedEmoji(user?.avatarEmoji || '');
     setAvatarImage(user?.avatarImage || '');
-  }, [user?.avatarEmoji, user?.avatarImage]);
-
-  const handleSelectEmoji = (emoji) => {
-    setAvatarError('');
-    setSelectedEmoji(emoji);
-    setAvatarImage('');
-    setIsEmojiPickerOpen(false);
-    if (onUpdateUser && user) {
-      onUpdateUser({ ...user, avatarEmoji: emoji, avatarImage: '' });
-    }
-  };
+  }, [user?.avatarImage]);
 
   const handlePhotoUpload = async (e) => {
     const file = e.target.files?.[0];
@@ -89,23 +69,19 @@ function Profile({ user, onUpdateUser, onLogout }) {
       setAvatarError('');
       const resizedDataUrl = await resizeAvatarImage(file);
       setAvatarImage(resizedDataUrl);
-      setSelectedEmoji('');
-      setIsEmojiPickerOpen(false);
       if (onUpdateUser && user) {
-        onUpdateUser({ ...user, avatarImage: resizedDataUrl, avatarEmoji: '' });
+        onUpdateUser({ ...user, avatarImage: resizedDataUrl });
       }
     } catch {
       setAvatarError('Could not load the selected image. Please try another file.');
     }
   };
 
-  const handleRemoveAvatar = () => {
+  const handleRemovePhoto = () => {
     setAvatarError('');
-    setSelectedEmoji('');
     setAvatarImage('');
-    setIsEmojiPickerOpen(false);
     if (onUpdateUser && user) {
-      onUpdateUser({ ...user, avatarEmoji: '', avatarImage: '' });
+      onUpdateUser({ ...user, avatarImage: '' });
     }
   };
 
@@ -138,10 +114,6 @@ function Profile({ user, onUpdateUser, onLogout }) {
                   alt={`${displayName} profile`}
                   className="profile-avatar-img"
                 />
-              ) : selectedEmoji ? (
-                <span className="profile-avatar-emoji" role="img" aria-label="Profile face emoji">
-                  {selectedEmoji}
-                </span>
               ) : (
                 <User size={40} />
               )}
@@ -156,31 +128,22 @@ function Profile({ user, onUpdateUser, onLogout }) {
               aria-label="Upload profile picture"
             />
 
-            <div className="profile-emoji-controls">
+            <div className="profile-avatar-controls">
               <button
                 type="button"
-                className="profile-emoji-toggle-btn"
+                className="profile-avatar-btn"
                 onClick={() => fileInputRef.current?.click()}
               >
                 <Camera size={15} />
                 <span>{avatarImage ? 'Change Photo' : 'Add Photo'}</span>
               </button>
 
-              <button
-                type="button"
-                className="profile-emoji-toggle-btn"
-                onClick={() => setIsEmojiPickerOpen((prev) => !prev)}
-              >
-                <Smile size={15} />
-                <span>{selectedEmoji ? 'Change Face Emoji' : 'Add Face Emoji'}</span>
-              </button>
-
-              {(avatarImage || selectedEmoji) && (
+              {avatarImage && (
                 <button
                   type="button"
-                  className="profile-emoji-reset-btn"
-                  onClick={handleRemoveAvatar}
-                  title="Remove profile photo or emoji"
+                  className="profile-avatar-reset-btn"
+                  onClick={handleRemovePhoto}
+                  title="Remove profile photo"
                 >
                   <X size={14} />
                   <span>Remove</span>
@@ -192,25 +155,6 @@ function Profile({ user, onUpdateUser, onLogout }) {
               <p className="profile-avatar-error" role="alert">
                 {avatarError}
               </p>
-            )}
-
-            {isEmojiPickerOpen && (
-              <div className="profile-emoji-picker" role="region" aria-label="Face emoji selector">
-                <p className="profile-emoji-picker-label">Choose a face emoji for your profile</p>
-                <div className="profile-emoji-grid">
-                  {FACE_EMOJIS.map((emoji) => (
-                    <button
-                      key={emoji}
-                      type="button"
-                      className={`profile-emoji-option ${selectedEmoji === emoji ? 'active' : ''}`}
-                      onClick={() => handleSelectEmoji(emoji)}
-                      aria-label={`Select ${emoji}`}
-                    >
-                      {emoji}
-                    </button>
-                  ))}
-                </div>
-              </div>
             )}
 
             <h2 className="profile-name">{displayName}</h2>
