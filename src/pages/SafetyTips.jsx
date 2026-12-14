@@ -1,12 +1,9 @@
+
 import React, { useState } from 'react';
 import { Search, Bookmark } from 'lucide-react';
 import SafetyCard from '../components/SafetyCard';
 import { useLanguage } from '../utils/useLanguage';
 
-/**
- * SafetyTips Page Component
- * Multilingual supported via useLanguage hook
- */
 function SafetyTips() {
   const { language, t } = useLanguage();
 
@@ -25,6 +22,7 @@ function SafetyTips() {
       { id: 11, title: "Secure Doors & Entryways", description: "Lock your doors immediately after entering your home or vehicle, and always verify visitors through a peephole or intercom before opening." },
       { id: 12, title: "Identify Safe Havens Along Routes", description: "Take note of 24-hour pharmacies, hospitals, police booths, and busy shops along your regular commute where you can seek immediate help if needed." }
     ],
+
     hi: [
       { id: 1, title: "आस-पास के माहौल के प्रति सजग रहें", description: "अनजान या शांत इलाकों में चलते समय हेडफ़ोन की तेज़ आवाज़ या लगातार फ़ोन देखने जैसे विकर्षणों से बचें।" },
       { id: 2, title: "अपना फोन हमेशा चार्ज रखें", description: "सुनिश्चित करें कि आपके मोबाइल फोन में पर्याप्त चार्ज है और लंबी यात्राओं में पोर्टेबल पावर बैंक साथ रखें।" },
@@ -39,6 +37,7 @@ function SafetyTips() {
       { id: 11, title: "दरवाजे और प्रवेश द्वार सुरक्षित रखें", description: "घर या वाहन में प्रवेश करने के तुरंत बाद दरवाजे लॉक करें और खोलने से पहले पीपहोल या इंटरकॉम से आगंतुक की पुष्टि करें।" },
       { id: 12, title: "रास्ते में सुरक्षित स्थानों की पहचान रखें", description: "अपने नियमित मार्ग पर 24 घंटे खुले रहने वाले मेडिकल स्टोर, अस्पताल, पुलिस बूथ और व्यस्त दुकानों की जानकारी रखें ताकि जरूरत पड़ने पर मदद मिल सके।" }
     ],
+
     pa: [
       { id: 1, title: "ਆਪਣੇ ਆਲੇ-ਦੁਆਲੇ ਪ੍ਰਤੀ ਸੁਚੇਤ ਰਹੋ", description: "ਅਣਜਾਣ ਜਾਂ ਸ਼ਾਂਤ ਥਾਵਾਂ 'ਤੇ ਚੱਲਦੇ ਸਮੇਂ ਹੈੱਡਫ਼ੋਨ ਦੀ ਉੱਚੀ ਆਵਾਜ਼ ਜਾਂ ਫ਼ੋਨ 'ਤੇ ਲਗਾਤਾਰ ਧਿਆਨ ਦੇਣ ਤੋਂ ਬਚੋ।" },
       { id: 2, title: "ਆਪਣਾ ਫ਼ੋਨ ਚਾਰਜ ਰੱਖੋ", description: "ਹਮੇਸ਼ਾ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਹਾਡੇ ਮੋਬਾਈਲ ਫ਼ੋਨ ਵਿੱਚ ਲੋੜੀਂਦੀ ਬੈਟਰੀ ਹੈ ਅਤੇ ਪਾਵਰ ਬੈਂਕ ਨਾਲ ਰੱਖੋ।" },
@@ -57,13 +56,9 @@ function SafetyTips() {
 
   const initialTips = tipsData[language] || tipsData.en;
 
-  // State for search query
   const [searchQuery, setSearchQuery] = useState('');
-
-  // State for saved tip IDs
   const [savedTipIds, setSavedTipIds] = useState([]);
 
-  // Handler to toggle save/unsave state of a tip
   const toggleSaveTip = (tipId) => {
     if (savedTipIds.includes(tipId)) {
       setSavedTipIds(savedTipIds.filter(id => id !== tipId));
@@ -72,18 +67,17 @@ function SafetyTips() {
     }
   };
 
-  // Filter tips based on search query
   const filteredTips = initialTips.filter((tip) =>
     tip.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
     tip.description.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  // Get list of saved tip objects
-  const savedTipsList = initialTips.filter((tip) => savedTipIds.includes(tip.id));
+  const savedTipsList = initialTips.filter((tip) =>
+    savedTipIds.includes(tip.id)
+  );
 
   return (
     <div className="safety-tips-page">
-      {/* Header Banner */}
       <div className="tips-header text-center">
         <div className="container">
           <h1 className="section-title">{t.safetyTips.title}</h1>
@@ -91,7 +85,6 @@ function SafetyTips() {
             {t.safetyTips.subtitle}
           </p>
 
-          {/* Search Box */}
           <div className="search-box-wrapper">
             <Search className="search-icon" size={20} />
             <input
@@ -101,9 +94,10 @@ function SafetyTips() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
+
             {searchQuery && (
-              <button 
-                className="clear-search-btn" 
+              <button
+                className="clear-search-btn"
                 onClick={() => setSearchQuery('')}
               >
                 Clear
@@ -114,7 +108,6 @@ function SafetyTips() {
       </div>
 
       <div className="container">
-        {/* Main Tips Section */}
         <div style={{ marginBottom: '50px' }}>
           <h2 className="section-title" style={{ fontSize: '1.6rem', marginBottom: '20px' }}>
             {t.safetyTips.allTips} ({filteredTips.length})
@@ -140,7 +133,6 @@ function SafetyTips() {
           )}
         </div>
 
-        {/* My Saved Tips Section */}
         <div className="saved-tips-section page-section" style={{ borderTop: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
             <Bookmark size={24} style={{ color: 'var(--primary)' }} />
