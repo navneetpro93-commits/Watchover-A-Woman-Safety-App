@@ -9447,3 +9447,8 @@ input:checked+.toggle-slider:before {
     font-size: 1.65rem;
   }
 }
+
+/* Remove trailing spacing on Home LiveTracker section */
+.home-tracker-section .live-tracker-card {
+  margin-bottom: 0;
+}

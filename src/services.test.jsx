@@ -3,8 +3,11 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { store } from './store';
+import { ToastProvider } from './context/ToastContext';
 import Services from './pages/Services';
 import ServiceDetail from './pages/ServiceDetail';
+import Footer from './components/Footer';
+import Home from './pages/Home';
 
 function renderWithRouter(initialEntry = '/services') {
   return render(
@@ -82,5 +85,31 @@ describe('WatchOver Services & Dynamic Routing (8 Modules)', () => {
     cleanup();
     renderWithRouter('/services/999');
     expect(screen.getByText(/Safety Module Not Found/i)).toBeInTheDocument();
+  });
+
+  it('renders only one logo in Footer and omits Safety Categories on Home', () => {
+    const { container: footerContainer } = render(
+      <Provider store={store}>
+        <MemoryRouter>
+          <Footer />
+        </MemoryRouter>
+      </Provider>
+    );
+    expect(footerContainer.querySelectorAll('.navbar-logo-icon')).toHaveLength(0);
+    expect(footerContainer.querySelectorAll('.navbar-logo-img-wrapper')).toHaveLength(1);
+
+    cleanup();
+
+    const { container: homeContainer } = render(
+      <Provider store={store}>
+        <ToastProvider>
+          <MemoryRouter>
+            <Home user={{ emergencyContacts: [] }} />
+          </MemoryRouter>
+        </ToastProvider>
+      </Provider>
+    );
+    expect(screen.queryByText(/Safety Categories/i)).not.toBeInTheDocument();
+    expect(homeContainer.querySelector('.categories-grid')).toBeNull();
   });
 });

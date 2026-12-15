@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Users, Crown } from 'lucide-react';
+import { Users, Crown } from 'lucide-react';
 import { useLanguage } from '../utils/useLanguage';
 import watchoverLogo from '../assets/watchover_logo_edited.jpg';
 
@@ -20,10 +20,6 @@ function Footer() {
           className="navbar-logo"
           style={{ color: 'var(--footer-brand)' }}
         >
-          <div className="navbar-logo-icon">
-            <Shield size={18} />
-          </div>
-
           <div
             className="navbar-logo-img-wrapper"
             style={{ width: '42px', height: '42px' }}

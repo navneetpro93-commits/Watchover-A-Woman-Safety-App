@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Navigation, Users, Smartphone, ShieldAlert, ArrowRight } from 'lucide-react';
-import ServiceCard from '../components/ServiceCard';
+import { ArrowRight } from 'lucide-react';
 import LiveTracker from '../components/LiveTracker';
 import { useLanguage } from '../utils/useLanguage';
 import watchoverLogo from '../assets/watchover_logo_edited.jpg';
@@ -15,34 +14,6 @@ import watchoverLogo from '../assets/watchover_logo_edited.jpg';
 function Home({ user }) {
   const { t } = useLanguage();
   const emergencyContacts = user?.emergencyContacts || [];
-
-  // Array of 4 Safety Categories with reactive translations
-  const safetyCategories = [
-    {
-      id: 1,
-      title: t.home.travelSafety,
-      description: t.home.travelSafetyDesc,
-      icon: <Navigation size={28} />
-    },
-    {
-      id: 2,
-      title: t.home.publicSafety,
-      description: t.home.publicSafetyDesc,
-      icon: <Users size={28} />
-    },
-    {
-      id: 3,
-      title: t.home.onlineSafety,
-      description: t.home.onlineSafetyDesc,
-      icon: <Smartphone size={28} />
-    },
-    {
-      id: 4,
-      title: t.home.emergencyPrep,
-      description: t.home.emergencyPrepDesc,
-      icon: <ShieldAlert size={28} />
-    }
-  ];
 
   return (
     <div className="home-page">
@@ -73,31 +44,10 @@ function Home({ user }) {
         </div>
       </section>
 
-      {/* Safety Categories Section */}
-      <section className="page-section">
+      {/* Live GPS Tracking Section */}
+      <section className="page-section home-tracker-section">
         <div className="container">
-          
-          {/* Live GPS Tracking Radar Component (Step 2) */}
           <LiveTracker emergencyContacts={emergencyContacts} />
-
-          <div className="text-center" style={{ marginTop: '20px' }}>
-            <h2 className="section-title">{t.home.categoriesTitle}</h2>
-            <p className="section-subtitle">
-              {t.home.categoriesSubtitle}
-            </p>
-          </div>
-
-          <div className="categories-grid">
-            {safetyCategories.map((category) => (
-              <ServiceCard
-                key={category.id}
-                id={category.id}
-                title={category.title}
-                description={category.description}
-                icon={category.icon}
-              />
-            ))}
-          </div>
         </div>
       </section>
     </div>
