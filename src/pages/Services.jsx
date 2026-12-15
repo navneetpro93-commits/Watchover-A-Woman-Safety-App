@@ -7,8 +7,8 @@ import {
   Mic,
   Search,
   ShieldCheck,
-  Compass,
   Phone,
+  BriefcaseMedical,
   X
 } from 'lucide-react';
 import ServiceCard from '../components/ServiceCard';
@@ -17,8 +17,8 @@ import { SERVICES_CATALOG } from '../utils/servicesData';
 
 /**
  * Services Page Component
- * Displays 8 localized safety awareness modules with category filters,
- * search, compact hero summary hub, and quick-action safety tools.
+ * Clean editorial header, filter/search bar, spacious 2-column horizontal module cards,
+ * rapid-response safety tools, and awareness summary.
  */
 function Services() {
   const { t } = useLanguage();
@@ -26,21 +26,18 @@ function Services() {
   const [searchQuery, setSearchQuery] = useState('');
 
   const filterTabs = [
-    { id: 'all', label: 'All Modules', count: SERVICES_CATALOG.length },
+    { id: 'all', label: `All Modules (${SERVICES_CATALOG.length})` },
     {
       id: 'transit',
-      label: 'Transit & Public',
-      count: SERVICES_CATALOG.filter((s) => s.filterGroup === 'transit').length
+      label: `Transit & Public (${SERVICES_CATALOG.filter((s) => s.filterGroup === 'transit').length})`
     },
     {
       id: 'digital',
-      label: 'Digital & Legal',
-      count: SERVICES_CATALOG.filter((s) => s.filterGroup === 'digital').length
+      label: `Digital & Legal (${SERVICES_CATALOG.filter((s) => s.filterGroup === 'digital').length})`
     },
     {
       id: 'crisis',
-      label: 'Crisis & Home',
-      count: SERVICES_CATALOG.filter((s) => s.filterGroup === 'crisis').length
+      label: `Crisis & Home (${SERVICES_CATALOG.filter((s) => s.filterGroup === 'crisis').length})`
     }
   ];
 
@@ -68,101 +65,82 @@ function Services() {
 
   return (
     <div className="services-page">
-      {/* Compact Professional Page Header utilizing horizontal space */}
-      <section className="services-hero-banner">
-        <div className="container">
-          <div className="services-hero-grid">
-            <div className="services-hero-left">
+      {/* Sleek Editorial Header */}
+      <section className="services-hero-v2">
+        <div className="container services-container">
+          <div className="services-hero-v2-inner">
+            <div className="services-hero-v2-copy">
               <span className="services-eyebrow">
-                <ShieldCheck size={14} /> Safety Awareness Suite • 8 Interactive Modules
+                <ShieldCheck size={14} /> Safety Awareness Suite
               </span>
               <h1 className="services-hero-title">{t.services.title}</h1>
               <p className="services-hero-subtitle">{t.services.subtitle}</p>
-
-              {/* Inline Filter Pills & Search */}
-              <div className="services-controls-bar">
-                <div className="services-filter-pills" role="tablist" aria-label="Filter safety modules">
-                  {filterTabs.map((tab) => (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeFilter === tab.id}
-                      className={`services-filter-pill ${activeFilter === tab.id ? 'active' : ''}`}
-                      onClick={() => setActiveFilter(tab.id)}
-                    >
-                      <span>{tab.label}</span>
-                      <span className="services-filter-count">{tab.count}</span>
-                    </button>
-                  ))}
-                </div>
-
-                <div className="services-search-wrap">
-                  <Search size={16} className="services-search-icon" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Filter modules..."
-                    className="services-search-input"
-                    aria-label="Search safety services"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      className="services-search-clear"
-                      onClick={() => setSearchQuery('')}
-                      aria-label="Clear search"
-                    >
-                      <X size={14} />
-                    </button>
-                  )}
-                </div>
-              </div>
             </div>
 
-            {/* Right-side Quick Protection Hub */}
-            <aside className="services-hero-hub" aria-label="Quick Protection Summary">
-              <div className="services-hub-stat">
-                <div className="services-hub-icon bg-rose">
-                  <Compass size={18} />
-                </div>
-                <div>
-                  <strong>8 Modules</strong>
-                  <span>Every setting covered</span>
-                </div>
+            <div className="services-hero-quickbar">
+              <div className="services-quick-chip">
+                <span className="quick-chip-dot" />
+                <span><strong>8</strong> Interactive Modules</span>
               </div>
-
-              <Link to="/helpline" className="services-hub-stat services-hub-link">
-                <div className="services-hub-icon bg-blue">
-                  <Phone size={18} />
-                </div>
-                <div>
-                  <strong>112 • 1091 • 181</strong>
-                  <span>24/7 Helpline Directory</span>
-                </div>
-                <ArrowRight size={15} className="services-hub-arrow" />
+              <Link to="/helpline" className="services-quick-chip services-quick-chip-link">
+                <Phone size={14} />
+                <span>Helplines: <strong>112 • 1091</strong></span>
+                <ArrowRight size={13} />
               </Link>
-
-              <Link to="/safety-kit" className="services-hub-stat services-hub-link">
-                <div className="services-hub-icon bg-emerald">
-                  <ShieldCheck size={18} />
-                </div>
-                <div>
-                  <strong>Safety Kit Checklist</strong>
-                  <span>Prepare essentials fast</span>
-                </div>
-                <ArrowRight size={15} className="services-hub-arrow" />
+              <Link to="/safety-kit" className="services-quick-chip services-quick-chip-link">
+                <BriefcaseMedical size={14} />
+                <span>Safety Kit</span>
+                <ArrowRight size={13} />
               </Link>
-            </aside>
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="container services-main-content">
-        {/* 8-Service Responsive Grid */}
+      <div className="container services-container services-main-content">
+        {/* Filter & Search Bar */}
+        <div className="services-toolbar">
+          <div className="services-filter-pills" role="tablist" aria-label="Filter safety modules">
+            {filterTabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={activeFilter === tab.id}
+                className={`services-filter-pill ${activeFilter === tab.id ? 'active' : ''}`}
+                onClick={() => setActiveFilter(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="services-search-wrap">
+            <Search size={16} className="services-search-icon" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search safety modules..."
+              className="services-search-input"
+              aria-label="Search safety services"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                className="services-search-clear"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* 8-Service Spacious 2-Column Horizontal Cards Grid */}
         {filteredServices.length > 0 ? (
-          <div className="services-eight-grid">
+          <div className="services-grid-v2">
             {filteredServices.map((service) => (
               <ServiceCard
                 key={service.id}
@@ -170,7 +148,6 @@ function Services() {
                 code={service.code}
                 category={service.category}
                 badgeColor={service.badgeColor}
-                guidelinesCount={service.details.length}
                 title={service.title}
                 description={service.description}
                 icon={service.icon}
@@ -193,7 +170,12 @@ function Services() {
           </div>
         )}
 
-        {/* Quick-Action Tool Banners (Side-by-Side on Desktop) */}
+        {/* Rapid-Response Tools Section */}
+        <div className="services-section-heading">
+          <h2>Rapid Response Tools</h2>
+          <p>Instant interactive tools designed for real-world emergencies and discreet documentation.</p>
+        </div>
+
         <div className="services-tools-grid">
           <div className="fake-call-banner-card">
             <div className="fake-call-banner-left">
