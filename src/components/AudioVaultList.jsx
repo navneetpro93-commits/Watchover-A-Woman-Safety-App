@@ -12,7 +12,7 @@ import {
   RefreshCw,
   FolderLock
 } from 'lucide-react';
-import { getVaultRecordings, deleteVaultRecording, renameVaultRecording } from '../utils/audioRecorderService';
+import { getVaultRecordings, deleteVaultRecording } from '../utils/audioRecorderService';
 import { useToast } from '../context/ToastContext';
 
 /**
@@ -31,41 +31,6 @@ function AudioVaultList({ refreshTrigger }) {
   const [playingId, setPlayingId] = useState(null);
   const [playbackTime, setPlaybackTime] = useState(0);
   const [clipToDelete, setClipToDelete] = useState(null);
-
-  const [editingId, setEditingId] = useState(null);
-  const [draftTitle, setDraftTitle] = useState('');
-  const [renameError, setRenameError] = useState('');
-  const [isSavingName, setIsSavingName] = useState(false);
-
-  function startRename(recording) {
-    setEditingId(recording.id);
-    setDraftTitle(recording.title || '');
-    setRenameError('');
-  }
-
-  function cancelRename() {
-    setEditingId(null);
-    setDraftTitle('');
-    setRenameError('');
-  }
-
-  async function saveName(event) {
-    event.preventDefault();
-    if (isSavingName || editingId === null) return;
-    setRenameError('');
-    setIsSavingName(true);
-    try {
-      const title = await renameVaultRecording(editingId, draftTitle);
-      setRecordings((current) => current.map((recording) =>
-        recording.id === editingId ? { ...recording, title } : recording
-      ));
-      cancelRename();
-    } catch (error) {
-      setRenameError(error.message || 'Could not save the name.');
-    } finally {
-      setIsSavingName(false);
-    }
-  }
 
   const audioRef = useRef(new Audio());
   const activeBlobUrlRef = useRef(null);
@@ -86,13 +51,6 @@ function AudioVaultList({ refreshTrigger }) {
   useEffect(() => {
     fetchRecordings();
   }, [refreshTrigger]);
-
-  useEffect(() => {
-    if (editingId !== null && !recordings.some((recording) => recording.id === editingId)) {
-      setEditingId(null);
-      setRenameError('');
-    }
-  }, [recordings, editingId]);
 
   // Audio player event listeners
   useEffect(() => {
@@ -310,34 +268,11 @@ function AudioVaultList({ refreshTrigger }) {
 
                   <div className="recording-details">
                     <div className="recording-name-row">
-                      {editingId === rec.id ? (
-                        <form onSubmit={saveName}>
-                          <input
-                            aria-label="Recording name"
-                            aria-invalid={Boolean(renameError)}
-                            autoFocus
-                            value={draftTitle}
-                            disabled={isSavingName}
-                            onFocus={(event) => event.target.select()}
-                            onChange={(event) => {
-                              setDraftTitle(event.target.value);
-                              setRenameError('');
-                            }}
-                            onKeyDown={(event) => {
-                              if (event.key === 'Escape') cancelRename();
-                            }}
-                          />
-                          <button type="submit" className="vault-action-btn" disabled={isSavingName}>
-                            {isSavingName ? 'Saving...' : 'Save'}
-                          </button>
-                          <button type="button" className="vault-action-btn" disabled={isSavingName} onClick={cancelRename}>
-                            Cancel
-                          </button>
-                          {renameError && <p role="alert">{renameError}</p>}
-                        </form>
-                      ) : (
-                        <h4 className="recording-title-text">{rec.title}</h4>
-                      )}
+                      <h4 className="recording-title-text">{rec.title}</h4>
+                      <span className="recording-duration-pill">
+                        <Clock size={12} />
+                        {isPlaying ? `${formatTime(playbackTime)} / ${formatTime(rec.duration)}` : formatTime(rec.duration)}
+                      </span>
                     </div>
 
                     <div className="recording-meta-row">
@@ -364,37 +299,19 @@ function AudioVaultList({ refreshTrigger }) {
 
                 {/* Right Action Buttons */}
                 <div className="recording-actions-col">
-                  <span className="recording-duration-pill">
-                    <Clock size={12} />
-                    {isPlaying ? `${formatTime(playbackTime)} / ${formatTime(rec.duration)}` : formatTime(rec.duration)}
-                  </span>
-                  <div style={{ display: 'grid', gap: 6 }}>
-                    <button
-                      type="button"
-                      className="vault-action-btn"
-                      style={{ justifyContent: 'center' }}
-                      aria-label={`Rename ${rec.title || 'recording'}`}
-                      disabled={editingId !== null}
-                      onClick={() => startRename(rec)}
-                    >
-                      Rename
-                    </button>
-                    <button 
-                      type="button"
-                      className="vault-action-btn download-btn"
-                      style={{ justifyContent: 'center' }}
-                      onClick={() => handleDownload(rec)}
-                      title="Export & Download Audio Evidence (.webm)"
-                    >
-                      <Download size={16} />
-                      <span>Download</span>
-                    </button>
-                  </div>
+                  <button 
+                    type="button"
+                    className="vault-action-btn download-btn"
+                    onClick={() => handleDownload(rec)}
+                    title="Export & Download Audio Evidence (.webm)"
+                  >
+                    <Download size={16} />
+                    <span>Download</span>
+                  </button>
 
                   <button 
                     type="button"
                     className="vault-action-btn delete-btn"
-                    style={{ alignSelf: 'flex-end' }}
                     onClick={() => setClipToDelete(rec)}
                     title="Delete Evidence Clip"
                   >
