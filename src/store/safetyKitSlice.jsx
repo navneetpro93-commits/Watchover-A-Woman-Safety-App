@@ -263,6 +263,134 @@ const initialCatalog = [
         recommendedFor: 'ਮੈਟਰੋ ਅਤੇ ਜਨਤਕ ਆਵਾਜਾਈ'
       }
     }
+  },
+  {
+    id: 'gear-9',
+    name: 'Smart Clip-On GPS Safety Tracker Tag',
+    category: 'Digital Security',
+    priority: 'Critical',
+    price: 799,
+    description: 'Discreet lightweight tracker tag that clips inside bags or keychains for instant live location sharing.',
+    recommendedFor: 'Daily Commuters & Students',
+    translations: {
+      en: {
+        name: 'Smart Clip-On GPS Safety Tracker Tag',
+        category: 'Digital Security',
+        priority: 'Critical',
+        description: 'Discreet lightweight tracker tag that clips inside bags or keychains for instant live location sharing.',
+        recommendedFor: 'Daily Commuters & Students'
+      },
+      hi: {
+        name: 'स्मार्ट क्लिप-ऑन जीपीएस सेफ्टी ट्रैकर टैग',
+        category: 'डिजिटल सुरक्षा',
+        priority: 'अति महत्वपूर्ण',
+        description: 'बैग या कीचेन में आसानी से लगने वाला हल्का ट्रैकर टैग जो तुरंत लाइव लोकेशन साझा करने में मदद करता है।',
+        recommendedFor: 'दैनिक यात्री एवं छात्राएं'
+      },
+      pa: {
+        name: 'ਸਮਾਰਟ ਕਲਿੱਪ-ਆਨ GPS ਸੁਰੱਖਿਆ ਟਰੈਕਰ ਟੈਗ',
+        category: 'ਡਿਜੀਟਲ ਸੁਰੱਖਿਆ',
+        priority: 'ਬਹੁਤ ਜ਼ਰੂਰੀ',
+        description: 'ਬੈਗ ਜਾਂ ਕੀਚੇਨ ਵਿੱਚ ਲੱਗਣ ਵਾਲਾ ਹਲਕਾ ਟਰੈਕਰ ਟੈਗ ਜੋ ਤੁਰੰਤ ਲਾਈਵ ਲੋਕੇਸ਼ਨ ਸਾਂਝੀ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।',
+        recommendedFor: 'ਰੋਜ਼ਾਨਾ ਯਾਤਰੀ ਅਤੇ ਵਿਦਿਆਰਥਣਾਂ'
+      }
+    }
+  },
+  {
+    id: 'gear-10',
+    name: '2-in-1 Cab Escape Glass Breaker & Cutter',
+    category: 'Personal Protection',
+    priority: 'High',
+    price: 279,
+    description: 'Spring-loaded window breaker and concealed seatbelt cutter for rapid emergency exit from locked vehicles.',
+    recommendedFor: 'Cab & Auto Commuters',
+    translations: {
+      en: {
+        name: '2-in-1 Cab Escape Glass Breaker & Cutter',
+        category: 'Personal Protection',
+        priority: 'High',
+        description: 'Spring-loaded window breaker and concealed seatbelt cutter for rapid emergency exit from locked vehicles.',
+        recommendedFor: 'Cab & Auto Commuters'
+      },
+      hi: {
+        name: '2-इन-1 कैब एस्केप ग्लास ब्रेकर एवं कटर',
+        category: 'व्यक्तिगत सुरक्षा',
+        priority: 'उच्च',
+        description: 'लॉक वाहन से तुरंत बाहर निकलने के लिए स्प्रिंग-लोडेड विंडो ब्रेकर और सुरक्षित सीटबेल्ट कटर।',
+        recommendedFor: 'कैब एवं ऑटो यात्री'
+      },
+      pa: {
+        name: '2-ਇਨ-1 ਕੈਬ ਐਸਕੇਪ ਗਲਾਸ ਬ੍ਰੇਕਰ ਅਤੇ ਕਟਰ',
+        category: 'ਨਿੱਜੀ ਸੁਰੱਖਿਆ',
+        priority: 'ਉੱਚ',
+        description: 'ਬੰਦ ਵਾਹਨ ਵਿੱਚੋਂ ਤੁਰੰਤ ਬਾਹਰ ਨਿਕਲਣ ਲਈ ਸਪ੍ਰਿੰਗ-ਲੋਡਡ ਵਿੰਡੋ ਬ੍ਰੇਕਰ ਅਤੇ ਸੀਟਬੈਲਟ ਕਟਰ।',
+        recommendedFor: 'ਕੈਬ ਅਤੇ ਆਟੋ ਯਾਤਰੀ'
+      }
+    }
+  },
+  {
+    id: 'gear-11',
+    name: 'Rechargeable Reflective LED Safety Band',
+    category: 'Visibility & Illumination',
+    priority: 'Medium',
+    price: 199,
+    description: 'USB-rechargeable high-visibility strobe armband keeping pedestrians visible up to 300m in low light.',
+    recommendedFor: 'Evening Walkers & Runners',
+    translations: {
+      en: {
+        name: 'Rechargeable Reflective LED Safety Band',
+        category: 'Visibility & Illumination',
+        priority: 'Medium',
+        description: 'USB-rechargeable high-visibility strobe armband keeping pedestrians visible up to 300m in low light.',
+        recommendedFor: 'Evening Walkers & Runners'
+      },
+      hi: {
+        name: 'रिचार्जेबल रिफ्लेक्टिव एलईडी सेफ्टी बैंड',
+        category: 'दृश्यता एवं रोशनी',
+        priority: 'मध्यम',
+        description: 'कम रोशनी में 300 मीटर दूर से दिखाई देने वाला यूएसबी-रिचार्जेबल हाई-विज़िबिलिटी एलईडी आर्मबैंड।',
+        recommendedFor: 'शाम को टहलने वाले'
+      },
+      pa: {
+        name: 'ਰੀਚਾਰਜੇਬਲ ਰਿਫਲੈਕਟਿਵ LED ਸੁਰੱਖਿਆ ਬੈਂਡ',
+        category: 'ਰੌਸ਼ਨੀ ਅਤੇ ਦਿੱਖ',
+        priority: 'ਦਰਮਿਆਨਾ',
+        description: 'ਘੱਟ ਰੌਸ਼ਨੀ ਵਿੱਚ 300 ਮੀਟਰ ਦੂਰ ਤੋਂ ਦਿਖਾਈ ਦੇਣ ਵਾਲਾ USB-ਰੀਚਾਰਜੇਬਲ LED ਆਰਮਬੈਂਡ।',
+        recommendedFor: 'ਸ਼ਾਮ ਨੂੰ ਸੈਰ ਕਰਨ ਵਾਲੇ'
+      }
+    }
+  },
+  {
+    id: 'gear-12',
+    name: 'Magnetic Window & Door Entry Sensor Alarm',
+    category: 'Accommodation Safety',
+    priority: 'High',
+    price: 399,
+    description: 'Tool-free stick-on magnetic sensor that triggers a loud 120dB siren if a door or window opens unexpectedly.',
+    recommendedFor: 'PGs, Hostels & Solo Stays',
+    translations: {
+      en: {
+        name: 'Magnetic Window & Door Entry Sensor Alarm',
+        category: 'Accommodation Safety',
+        priority: 'High',
+        description: 'Tool-free stick-on magnetic sensor that triggers a loud 120dB siren if a door or window opens unexpectedly.',
+        recommendedFor: 'PGs, Hostels & Solo Stays'
+      },
+      hi: {
+        name: 'मैग्नेटिक विंडो एवं डोर एंट्री सेंसर अलार्म',
+        category: 'आवास सुरक्षा',
+        priority: 'उच्च',
+        description: 'बिना किसी टूल के लगने वाला सेंसर जो दरवाज़ा या खिड़की अचानक खुलने पर 120dB का तेज़ अलार्म बजाता है।',
+        recommendedFor: 'पीजी, हॉस्टल और अकेले प्रवास'
+      },
+      pa: {
+        name: 'ਮੈਗਨੈਟਿਕ ਵਿੰਡੋ ਅਤੇ ਡੋਰ ਐਂਟਰੀ ਸੈਂਸਰ ਅਲਾਰਮ',
+        category: 'ਰਿਹਾਇਸ਼ ਸੁਰੱਖਿਆ',
+        priority: 'ਉੱਚ',
+        description: 'ਬਿਨਾਂ ਕਿਸੇ ਔਜ਼ਾਰ ਦੇ ਲੱਗਣ ਵਾਲਾ ਸੈਂਸਰ ਜੋ ਦਰਵਾਜ਼ਾ ਜਾਂ ਖਿੜਕੀ ਅਚਾਨਕ ਖੁੱਲ੍ਹਣ ਤੇ 120dB ਦਾ ਅਲਾਰਮ ਵਜਾਉਂਦਾ ਹੈ।',
+        recommendedFor: 'PG, ਹੋਸਟਲ ਅਤੇ ਇਕੱਲੇ ਠਹਿਰਾਅ'
+      }
+    }
   }
 ];
 
