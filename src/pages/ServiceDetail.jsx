@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, Navigate, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -30,6 +30,11 @@ function ServiceDetail() {
   useEffect(() => {
     setCheckedItems({});
   }, [serviceId]);
+
+  const highestServiceId = Math.max(...SERVICES_CATALOG.map((item) => Number(item.id)));
+  if (Number(serviceId) > highestServiceId) {
+    return <Navigate to={`/services/${SERVICES_CATALOG[0].id}`} replace />;
+  }
 
   if (!service) {
     return (
