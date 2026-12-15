@@ -89,6 +89,26 @@ function EmergencyNumbers() {
       timing: '24/7 Toll-Free',
       badge: 'Child Welfare'
     },
+    {
+      id: 'ws-6',
+      name: 'NALSA Free Legal Aid Helpline',
+      number: '15100',
+      displayNumber: '15100',
+      category: 'Women Safety',
+      description: 'National Legal Services Authority toll-free helpline for free legal counsel, protection orders, and victim support.',
+      timing: '24/7 Toll-Free',
+      badge: 'Legal Aid'
+    },
+    {
+      id: 'ws-7',
+      name: 'National Travel & Solo Tourist Safety Helpline',
+      number: '1363',
+      displayNumber: '1363',
+      category: 'Women Safety',
+      description: '24/7 Ministry of Tourism multi-lingual assistance helpline for travelers facing transit emergencies or safety risks.',
+      timing: '24/7 Multi-Lingual',
+      badge: 'Travel Safety'
+    },
 
     // 2. Police & Rapid Emergency Services
     {
@@ -150,6 +170,26 @@ function EmergencyNumbers() {
       description: 'Emergency highway patrol, highway vehicle breakdown towing, and inter-state highway safety assistance.',
       timing: '24/7 Highway Patrol',
       badge: 'Highway Police'
+    },
+    {
+      id: 'pr-7',
+      name: 'Maternal & Urgent Medical Ambulance',
+      number: '102',
+      displayNumber: '102',
+      category: 'Police & Rapid Emergency',
+      description: 'Dedicated toll-free ambulance service for expectant mothers, medical emergencies, and rapid hospital transport.',
+      timing: '24/7 Toll-Free',
+      badge: 'Medical Dispatch'
+    },
+    {
+      id: 'pr-8',
+      name: 'NHAI Highway Emergency & Rescue',
+      number: '1033',
+      displayNumber: '1033',
+      category: 'Police & Rapid Emergency',
+      description: 'National Highways Authority 24/7 helpline for roadside accidents, stranded vehicles, and immediate patrol aid.',
+      timing: '24/7 Highway Aid',
+      badge: 'NHAI Rescue'
     },
 
     // 3. NGOs & Crisis Support Foundations
