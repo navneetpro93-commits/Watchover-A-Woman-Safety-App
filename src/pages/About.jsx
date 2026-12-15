@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Shield, 
@@ -36,6 +36,8 @@ import watchoverLogo from '../assets/watchover_logo_edited.jpg';
  * @param {boolean} props.isAuthenticated - Current user login status
  */
 function About({ isAuthenticated }) {
+  const [logoErrorStage, setLogoErrorStage] = useState(0);
+  const fallbackLogoUrl = `${import.meta.env.BASE_URL || '/'}watchover_logo_edited.jpg`;
   // Complete tech stack list covering full course curriculum (Lectures 1-90)
   const techStack = [
     { name: "HTML5", desc: "Semantic & Accessible Elements (L1-12)", url: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
@@ -149,12 +151,17 @@ function About({ isAuthenticated }) {
         <div className="container text-center">
           {/* WatchOver Logo */}
           <div className="hero-brand-logo-wrapper">
-            <img 
-              src={watchoverLogo} 
-              alt="WatchOver Logo" 
-              className="hero-brand-logo" 
-              onError={(e) => { e.currentTarget.src = '/watchover_logo_edited.jpg'; }}
-            />
+            {logoErrorStage < 2 ? (
+              <img 
+                src={logoErrorStage === 0 ? watchoverLogo : fallbackLogoUrl} 
+                alt="WatchOver Logo" 
+                className="hero-brand-logo" 
+                loading="eager"
+                onError={() => setLogoErrorStage((prev) => prev + 1)}
+              />
+            ) : (
+              <Shield size={38} style={{ color: 'var(--primary)' }} aria-label="WatchOver Logo" />
+            )}
           </div>
 
           <div className="hero-badge">
