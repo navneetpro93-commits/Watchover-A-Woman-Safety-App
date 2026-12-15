@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  CheckCircle,
   PhoneCall,
   ArrowRight,
   Mic,
@@ -18,7 +17,7 @@ import { SERVICES_CATALOG } from '../utils/servicesData';
 /**
  * Services Page Component
  * Clean editorial header, filter/search bar, spacious 2-column horizontal module cards,
- * rapid-response safety tools, and awareness summary.
+ * and rapid-response safety tools.
  */
 function Services() {
   const { t } = useLanguage();
@@ -212,24 +211,6 @@ function Services() {
               Open Audio Vault <ArrowRight size={16} />
             </Link>
           </div>
-        </div>
-
-        {/* Why Awareness Matters Informational Card */}
-        <div className="services-awareness-card">
-          <div className="services-awareness-top">
-            <div className="services-awareness-header">
-              <div className="services-awareness-icon-box">
-                <CheckCircle size={22} />
-              </div>
-              <h2 className="services-awareness-title">{t.services.whyMattersTitle}</h2>
-            </div>
-            <div className="services-awareness-links">
-              <Link to="/safety-tips" className="btn-secondary-outline services-awareness-btn">
-                Personal Safety Tips <ArrowRight size={15} />
-              </Link>
-            </div>
-          </div>
-          <p className="services-awareness-text">{t.services.whyMattersText}</p>
         </div>
       </div>
     </div>
