@@ -4,9 +4,6 @@ import {
   PhoneCall,
   Clock,
   UserCheck,
-  ShieldAlert,
-  Volume2,
-  VolumeX,
   X,
   Play,
   CheckCircle2
@@ -14,7 +11,6 @@ import {
 
 import {
   CALLER_SCRIPTS,
-  speakCallerDialogue,
   stopCallerDialogue,
   unlockAudio
 } from '../utils/fakeCallAudio';
@@ -30,7 +26,6 @@ function FakeCallTrigger() {
   const [isScheduled, setIsScheduled] = useState(false);
   const [countdownRemaining, setCountdownRemaining] = useState(0);
   const [isCallModalOpen, setIsCallModalOpen] = useState(false);
-  const [isTestingVoice, setIsTestingVoice] = useState(false);
 
   const timerPresets = [
     { label: 'Instant', value: 0 },
@@ -64,25 +59,6 @@ function FakeCallTrigger() {
 
     return () => clearTimeout(timer);
   }, [isScheduled, countdownRemaining]);
-
-  // Test voice dialogue
-  const handleToggleVoiceTest = () => {
-    unlockAudio();
-
-    if (isTestingVoice) {
-      stopCallerDialogue();
-      setIsTestingVoice(false);
-      return;
-    }
-
-    setIsTestingVoice(true);
-
-    speakCallerDialogue(
-      currentCaller,
-      () => setIsTestingVoice(true),
-      () => setIsTestingVoice(false)
-    );
-  };
 
   // Start fake call
   const handleStartCall = () => {
@@ -236,71 +212,30 @@ function FakeCallTrigger() {
         </div>
       </div>
 
-      {/* 3. Voice Preview */}
-      <div className="trigger-footer">
-        <div className="script-preview-box">
-          <div className="script-preview-header">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Volume2 size={14} className={isTestingVoice ? 'icon-pulse-blue' : ''} />
-              <span>Spoken Voice Preview:</span>
-            </div>
+      {/* 3. Action Buttons */}
+      <div className="trigger-action-row">
+        {isScheduled ? (
+          <button
+            type="button"
+            className="btn-danger cancel-scheduled-btn"
+            onClick={handleCancelCountdown}
+          >
+            <X size={18} />
+            Cancel Scheduled Call ({countdownRemaining}s)
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="btn-primary trigger-call-btn"
+            onClick={handleStartCall}
+          >
+            <Play size={18} />
 
-            <button
-              type="button"
-              className={`test-voice-preview-btn ${isTestingVoice ? 'active-testing' : ''}`}
-              onClick={handleToggleVoiceTest}
-              title="Click to test spoken voice dialogue now"
-            >
-              {isTestingVoice ? <VolumeX size={13} /> : <Volume2 size={13} />}
-
-              <span>
-                {isTestingVoice ? 'Stop Speaking' : 'Test Spoken Voice'}
-              </span>
-            </button>
-          </div>
-
-          <p className="script-preview-text">
-            "{currentCaller.script}"
-          </p>
-        </div>
-
-        {/* 4. Action Buttons */}
-        <div className="trigger-action-row">
-          {isScheduled ? (
-            <button
-              type="button"
-              className="btn-danger cancel-scheduled-btn"
-              onClick={handleCancelCountdown}
-            >
-              <X size={18} />
-              Cancel Scheduled Call ({countdownRemaining}s)
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="btn-primary trigger-call-btn"
-              onClick={handleStartCall}
-            >
-              <Play size={18} />
-
-              {delaySeconds === 0
-                ? "Trigger Call Now (Instant)"
-                : `Schedule Call in ${delaySeconds}s`}
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Safety Guideline */}
-      <div className="trigger-tip-note">
-        <ShieldAlert size={15} />
-
-        <span>
-          <strong>Pro-Tip:</strong> Set a 30s delay before getting into an
-          auto-rickshaw or cab. When it rings, answer and say
-          <em> "Yes, I shared my live location with you, see you soon"</em>
-          to deter any ill intentions.
-        </span>
+            {delaySeconds === 0
+              ? "Trigger Call Now (Instant)"
+              : `Schedule Call in ${delaySeconds}s`}
+          </button>
+        )}
       </div>
 
       {/* Smartphone Call Modal */}
