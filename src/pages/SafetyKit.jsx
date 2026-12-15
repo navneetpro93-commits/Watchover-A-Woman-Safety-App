@@ -54,7 +54,6 @@ import { useToast } from '../context/ToastContext';
  */
 const UI_TRANSLATIONS = {
   en: {
-    heroBadge: "🛡️ 🎒 Verified Safety Essentials • 1-Click Emergency Kit Store ⚡ 🛒",
     titleMain: "Personal Safety Gear & ",
     titleHighlight: "Kit Builder",
     subtitle: "Equip yourself with essential personal defense and emergency gear. Add items to your kit, customize quantities, and stay prepared for safe daily commutes & solo travel! ✨",
@@ -106,7 +105,6 @@ const UI_TRANSLATIONS = {
     alertAdded: (name) => `Added "${name}" to your Emergency Kit at the top`
   },
   hi: {
-    heroBadge: "🛡️ 🎒 सत्यापित सुरक्षा उपकरण • 1-क्लिक आपातकालीन किट स्टोर ⚡ 🛒",
     titleMain: "व्यक्तिगत सुरक्षा उपकरण एवं ",
     titleHighlight: "किट बिल्डर",
     subtitle: "आवश्यक व्यक्तिगत रक्षा और आपातकालीन उपकरणों से खुद को लैस करें। अपनी किट में सामान जोड़ें, मात्रा तय करें और सुरक्षित सफर के लिए तैयार रहें! ✨",
@@ -161,7 +159,6 @@ const UI_TRANSLATIONS = {
     alertAdded: (name) => `"${name}" को ऊपर आपातकालीन किट में जोड़ा गया`
   },
   pa: {
-    heroBadge: "🛡️ 🎒 ਪ੍ਰਮਾਣਿਤ ਸੁਰੱਖਿਆ ਉਪਕਰਣ • 1-ਕਲਿੱਕ ਐਮਰਜੈਂਸੀ ਕਿੱਟ ਸਟੋਰ ⚡ 🛒",
     titleMain: "ਨਿੱਜੀ ਸੁਰੱਖਿਆ ਗੇਅਰ ਅਤੇ ",
     titleHighlight: "ਕਿੱਟ ਬਿਲਡਰ",
     subtitle: "ਜ਼ਰੂਰੀ ਨਿੱਜੀ ਸੁਰੱਖਿਆ ਅਤੇ ਐਮਰਜੈਂਸੀ ਗੇਅਰ ਨਾਲ ਤਿਆਰ ਰਹੋ। ਆਪਣੀ ਕਿੱਟ ਵਿੱਚ ਸਮਾਨ ਸ਼ਾਮਲ ਕਰੋ, ਮਾਤਰਾ ਚੁਣੋ ਅਤੇ ਸੁਰੱਖਿਅਤ ਰਹੋ! ✨",
@@ -216,7 +213,6 @@ const UI_TRANSLATIONS = {
     alertAdded: (name) => `"${name}" ਨੂੰ ਉੱਪਰ ਐਮਰਜੈਂਸੀ ਕਿੱਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ`
   },
   kn: {
-    heroBadge: "🛡️ 🎒 ಪರಿಶೀಲಿಸಿದ ಸುರಕ್ಷತಾ ಸಾಧನಗಳು • 1-ಕ್ಲಿಕ್ ತುರ್ತು ಕಿಟ್ ಸ್ಟೋರ್ ⚡ 🛒",
     titleMain: "ವೈಯಕ್ತಿಕ ಸುರಕ್ಷತಾ ಗೇರ್ ಮತ್ತು ",
     titleHighlight: "ಕಿಟ್ ಬಿಲ್ಡರ್",
     subtitle: "ಅಗತ್ಯ ವೈಯಕ್ತಿಕ ರಕ್ಷಣೆ ಮತ್ತು ತುರ್ತು ಸಲಕರಣೆಗಳೊಂದಿಗೆ ಸಜ್ಜಾಗಿ. ನಿಮ್ಮ ಕಿಟ್‌ಗೆ ವಸ್ತುಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ಸುರಕ್ಷಿತವಾಗಿರಿ! ✨",
@@ -387,12 +383,6 @@ function SafetyKit() {
       {/* 1. Header Banner */}
       <section className="safety-kit-hero">
         <div className="container">
-          
-          {/* Store Badge */}
-          <div className="hero-badge hero-store-badge">
-            {t.heroBadge}
-          </div>
-
           <h1 className="safety-kit-title">
             {t.titleMain}<span className="highlight-text">{t.titleHighlight}</span>
           </h1>
