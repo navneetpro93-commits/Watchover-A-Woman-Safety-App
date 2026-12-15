@@ -204,28 +204,6 @@ function ServiceDetail() {
           </div>
         </div>
 
-        {/* All 8 Modules Dynamic Route Switcher */}
-        <div className="service-switcher-card">
-          <div className="service-switcher-header">
-            <h3>Explore All 8 Safety Modules</h3>
-            <span>Dynamic Routes: /services/1 – /services/8</span>
-          </div>
-          <div className="service-switcher-pills">
-            {SERVICES_CATALOG.map((item) => {
-              const isActive = item.id === service.id;
-              return (
-                <Link
-                  key={item.id}
-                  to={`/services/${item.id}`}
-                  className={`service-switcher-pill ${isActive ? 'active' : ''}`}
-                >
-                  <span>#{item.code}</span>
-                  {t.services[item.titleKey] || item.defaultTitle}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
       </div>
     </div>
   );
