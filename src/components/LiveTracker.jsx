@@ -92,6 +92,21 @@ function LiveTracker({ emergencyContacts = [] }) {
   const nearestPolice = nearbyStations[0] || null;
   const otherNearbyStations = nearbyStations.slice(1);
 
+  const canCopyCoordinates =
+    Number.isFinite(coordinates.latitude) && Number.isFinite(coordinates.longitude);
+
+  const handleCopyCoordinates = async () => {
+    if (!canCopyCoordinates) return;
+
+    const text = `${coordinates.latitude.toFixed(5)}, ${coordinates.longitude.toFixed(5)}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success('Coordinates copied to clipboard.');
+    } catch {
+      toast.error('Clipboard unavailable. Select and copy the latitude and longitude shown below.');
+    }
+  };
+
   const handleCopyLink = () => {
     if (!shareableLinks.googleMaps) {
       toast.warning('No GPS fix available yet. Click "One-Time Fix" or "Start Live Tracking" first.', {
@@ -214,6 +229,17 @@ function LiveTracker({ emergencyContacts = [] }) {
           >
             {copied ? <Check size={15} className="text-emerald" /> : <Copy size={15} />}
             <span>{copied ? 'Copied' : 'Copy Link'}</span>
+          </button>
+
+          <button
+            type="button"
+            className="tracker-v2-btn"
+            onClick={handleCopyCoordinates}
+            disabled={!canCopyCoordinates}
+            title="Copy latitude and longitude as plain text"
+          >
+            <Copy size={15} />
+            <span>Copy coordinates</span>
           </button>
 
           {shareableLinks.googleMaps && (

@@ -93,40 +93,6 @@ export async function deleteVaultRecording(id) {
   });
 }
 
-export async function renameVaultRecording(id, newTitle) {
-  const title = newTitle.trim();
-  if (!title) throw new Error('Enter a name for this recording.');
-
-  const db = await openDB();
-  try {
-    await new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      const store = tx.objectStore(STORE_NAME);
-      const request = store.get(id);
-      let missing = false;
-
-      request.onsuccess = () => {
-        const recording = request.result;
-        if (!recording) {
-          missing = true;
-          tx.abort();
-          return;
-        }
-        recording.title = title;
-        store.put(recording);
-      };
-
-      tx.oncomplete = () => resolve();
-      tx.onabort = () => reject(new Error(missing
-        ? 'This recording is no longer in the vault.'
-        : 'Could not save the name. Please try again.'));
-    });
-    return title;
-  } finally {
-    db.close();
-  }
-}
-
 // Active session variables
 let mediaStream = null;
 let mediaRecorder = null;
