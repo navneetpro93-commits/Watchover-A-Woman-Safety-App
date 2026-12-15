@@ -91,6 +91,7 @@ function Home({ user }) {
             {safetyCategories.map((category) => (
               <ServiceCard
                 key={category.id}
+                id={category.id}
                 title={category.title}
                 description={category.description}
                 icon={category.icon}
