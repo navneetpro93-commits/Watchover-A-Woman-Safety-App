@@ -1,5 +1,5 @@
 import React from 'react';
-import { PhoneCall, ShieldCheck, AlertCircle, Compass, Lock, Zap } from 'lucide-react';
+import { PhoneCall, AlertCircle, Compass, Lock, Zap } from 'lucide-react';
 import FakeCallTrigger from '../components/FakeCallTrigger';
 import { useLanguage } from '../utils/useLanguage';
 
@@ -60,20 +60,6 @@ function FakeCall() {
           </div>
         </div>
 
-        {/* Technical Competency Box */}
-        <div className="services-awareness-card" style={{ marginTop: '36px' }}>
-          <div className="services-awareness-header">
-            <div className="services-awareness-icon-box">
-              <ShieldCheck size={24} />
-            </div>
-            <h3 className="services-awareness-title">
-              How the Simulator Works Under the Hood
-            </h3>
-          </div>
-          <p className="services-awareness-text">
-            This module leverages the <strong>HTML5 Web Audio API</strong> to generate true-to-frequency telecom dual-tones (440Hz + 480Hz) without downloading external audio files. When answered, the browser's <strong>Web Speech API (`SpeechSynthesis`)</strong> speaks tailored emergency responses. Everything executes client-side and functions reliably even in dead network zones.
-          </p>
-        </div>
       </div>
     </div>
   );
