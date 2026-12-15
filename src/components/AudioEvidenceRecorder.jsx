@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { 
   Mic, 
   Square, 
-  ShieldAlert, 
   EyeOff, 
   Clock, 
   Sparkles, 
@@ -214,7 +213,10 @@ function AudioEvidenceRecorder({ onRecordingComplete }) {
 
         {/* Live Visual Waveform Visualizer */}
         <div className={`waveform-visualizer-container ${isRecording ? 'visualizer-active' : ''}`}>
-          <div className="waveform-bars-wrapper">
+          <div
+            className="waveform-bars-wrapper"
+            style={isRecording ? undefined : { marginBottom: 0 }}
+          >
             {waveformData.map((val, index) => {
               // Scale value to height (min 6px, max 54px)
               const height = isRecording ? Math.min(Math.max((val / 255) * 58, 6), 56) : 8;
@@ -230,12 +232,11 @@ function AudioEvidenceRecorder({ onRecordingComplete }) {
               );
             })}
           </div>
-          <div className="waveform-info-bar">
-            <span>
-              {isRecording ? "🔴 Capturing Ambient Audio..." : "Microphone Idle • Ready to Record"}
-            </span>
-            <span className="waveform-codec-tag">Web Media API • Opus / WebM</span>
-          </div>
+          {isRecording && (
+            <div className="waveform-info-bar">
+              <span>🔴 Capturing Ambient Audio...</span>
+            </div>
+          )}
         </div>
 
         {/* Action Controls Row */}
@@ -277,13 +278,6 @@ function AudioEvidenceRecorder({ onRecordingComplete }) {
           )}
         </div>
 
-        {/* Tactical Pro-Tip Banner */}
-        <div className="recorder-pro-tip">
-          <ShieldAlert size={16} />
-          <span>
-            <strong>Legal & Safety Note:</strong> Audio is captured securely and stored strictly in your browser's local sandbox memory (IndexedDB). It is never sent to third-party cloud servers without your explicit command.
-          </span>
-        </div>
       </div>
     </>
   );
