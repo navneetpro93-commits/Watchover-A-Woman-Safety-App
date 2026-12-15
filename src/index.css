@@ -10209,3 +10209,46 @@ input:checked+.toggle-slider:before {
     justify-content: flex-end;
   }
 }
+
+.sos-modal-card {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  max-height: 90dvh;
+}
+
+.sos-modal-header {
+  flex-shrink: 0;
+}
+
+.sos-modal-body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sos-header-close-btn {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  background: #fff;
+  color: #991b1b;
+  border: 2px solid #991b1b;
+  border-radius: 50%;
+}
+
+.sos-header-close-btn svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 3;
+}
+
+.sos-header-close-btn:hover {
+  background: #fee2e2;
+}
+
+.sos-header-close-btn:focus-visible {
+  outline: 3px solid #111827;
+  outline-offset: 2px;
+}
