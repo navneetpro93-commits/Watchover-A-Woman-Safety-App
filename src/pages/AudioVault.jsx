@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { 
   Mic, 
-  ShieldCheck, 
   FolderLock, 
   Compass, 
   Lock, 
@@ -77,21 +76,6 @@ function AudioVault() {
               Clips can be downloaded as standard <code>.webm</code> files for sharing with guardians or filing police complaints (under Indian Evidence Act electronic records provisions).
             </p>
           </div>
-        </div>
-
-        {/* 4. Technical Architecture Explanation */}
-        <div className="services-awareness-card" style={{ marginTop: '36px' }}>
-          <div className="services-awareness-header">
-            <div className="services-awareness-icon-box">
-              <ShieldCheck size={24} />
-            </div>
-            <h3 className="services-awareness-title">
-              Technical Architecture & On-Device Privacy
-            </h3>
-          </div>
-          <p className="services-awareness-text">
-            This module combines the <strong>HTML5 MediaStream & MediaRecorder APIs</strong> with the <strong>Web Audio AnalyserNode</strong> for real-time 32-bin frequency spectrum analysis. Audio files are encoded using the high-fidelity <strong>Opus codec</strong> and saved to client-side <strong>IndexedDB</strong> storage, bypassing third-party servers and ensuring 100% data confidentiality.
-          </p>
         </div>
 
       </div>
