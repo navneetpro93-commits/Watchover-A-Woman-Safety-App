@@ -51,7 +51,15 @@ export const TRANSLATIONS = {
       onlineTitle: 'Online Safety',
       onlineDesc: 'Basic digital and online safety awareness tips for protecting personal information, passwords, and social media privacy.',
       emergencyTitle: 'Emergency Preparedness',
-      emergencyDesc: 'General information and practical advice about being prepared for unexpected situations and keeping emergency readiness.'
+      emergencyDesc: 'General information and practical advice about being prepared for unexpected situations and keeping emergency readiness.',
+      workplaceTitle: 'Workplace & Campus Safety',
+      workplaceDesc: 'Practical protocols for late-hour commutes, POSH awareness, buddy check-ins, and safe campus or office movement.',
+      homeTitle: 'Home & Residential Security',
+      homeDesc: 'Smart habits for door and visitor verification, solo-living safety, delivery handoffs, and home emergency readiness.',
+      defenseTitle: 'Self-Defense & Vigilance',
+      defenseDesc: 'De-escalation strategies, assertive body language, personal safety alarms, and situational boundary protection.',
+      legalTitle: 'Legal Rights & Evidence',
+      legalDesc: 'Essential guidance on Zero FIR rights, preserving electronic audio/video evidence, and filing rapid official reports.'
     },
     safetyTips: {
       title: 'Personal Safety Tips',
@@ -149,7 +157,15 @@ export const TRANSLATIONS = {
       onlineTitle: 'ऑनलाइन सुरक्षा',
       onlineDesc: 'व्यक्तिगत जानकारी, पासवर्ड और सोशल मीडिया गोपनीयता की सुरक्षा के टिप्स।',
       emergencyTitle: 'आपातकालीन तैयारी',
-      emergencyDesc: 'अप्रत्याशित स्थितियों से निपटने और आपातकालीन तत्परता बनाए रखने की व्यावहारिक सलाह।'
+      emergencyDesc: 'अप्रत्याशित स्थितियों से निपटने और आपातकालीन तत्परता बनाए रखने की व्यावहारिक सलाह।',
+      workplaceTitle: 'कार्यस्थल एवं परिसर सुरक्षा',
+      workplaceDesc: 'देर शाम ऑफिस/कॉलेज आवागमन, POSH जागरूकता, बडी चेक-इन और सुरक्षित निकास प्रोटोकॉल।',
+      homeTitle: 'घर एवं आवासीय सुरक्षा',
+      homeDesc: 'दरवाजे और आगंतुक सत्यापन, अकेले रहने की सुरक्षा, डिलीवरी सावधानियां और घरेलू सुरक्षा तैयारी।',
+      defenseTitle: 'आत्मरक्षा एवं सतर्कता',
+      defenseDesc: 'स्थिति को शांत करने की रणनीति, आत्मविश्वासी बॉडी लैंग्वेज, सुरक्षा अलार्म और व्यक्तिगत सीमा सुरक्षा।',
+      legalTitle: 'कानूनी अधिकार एवं साक्ष्य',
+      legalDesc: 'जीरो एफआईआर अधिकार, इलेक्ट्रॉनिक ऑडियो/वीडियो साक्ष्य संरक्षण और त्वरित शिकायत दर्ज करने का मार्गदर्शन।'
     },
     safetyTips: {
       title: 'व्यक्तिगत सुरक्षा टिप्स',
@@ -247,7 +263,15 @@ export const TRANSLATIONS = {
       onlineTitle: 'ਆਨਲਾਈਨ ਸੁਰੱਖਿਆ',
       onlineDesc: 'ਨਿੱਜੀ ਜਾਣਕਾਰੀ, ਪਾਸਵਰਡ ਅਤੇ ਸੋਸ਼ਲ ਮੀਡੀਆ ਪਰਦੇਦਾਰੀ ਲਈ ਸੁਝਾਅ।',
       emergencyTitle: 'ਐਮਰਜੈਂਸੀ ਤਿਆਰੀ',
-      emergencyDesc: 'ਅਣਕਿਆਸੀਆਂ ਸਥਿਤੀਆਂ ਲਈ ਤਿਆਰ ਰਹਿਣ ਦੀ ਵਿਵਹਾਰਕ ਸਲਾਹ।'
+      emergencyDesc: 'ਅਣਕਿਆਸੀਆਂ ਸਥਿਤੀਆਂ ਲਈ ਤਿਆਰ ਰਹਿਣ ਦੀ ਵਿਵਹਾਰਕ ਸਲਾਹ।',
+      workplaceTitle: 'ਕਾਰਜਸਥਲ ਅਤੇ ਕੈਂਪਸ ਸੁਰੱਖਿਆ',
+      workplaceDesc: 'ਦੇਰ ਸ਼ਾਮ ਦਫ਼ਤਰ/ਕਾਲਜ ਸਫ਼ਰ, POSH ਜਾਗਰੂਕਤਾ, ਬਡੀ ਚੈੱਕ-ਇਨ ਅਤੇ ਸੁਰੱਖਿਅਤ ਨਿਕਾਸ ਨਿਯਮ।',
+      homeTitle: 'ਘਰ ਅਤੇ ਰਿਹਾਇਸ਼ੀ ਸੁਰੱਖਿਆ',
+      homeDesc: 'ਦਰਵਾਜ਼ੇ ਅਤੇ ਮਹਿਮਾਨਾਂ ਦੀ ਪੁਸ਼ਟੀ, ਇਕੱਲੇ ਰਹਿਣ ਦੀ ਸੁਰੱਖਿਆ, ਡਿਲੀਵਰੀ ਸਾਵਧਾਨੀਆਂ ਅਤੇ ਘਰੇਲੂ ਤਿਆਰੀ।',
+      defenseTitle: 'ਸਵੈ-ਰੱਖਿਆ ਅਤੇ ਸੁਚੇਤਤਾ',
+      defenseDesc: 'ਤਣਾਅ ਘਟਾਉਣ ਦੇ ਤਰੀਕੇ, ਦ੍ਰਿੜ੍ਹ ਸਰੀਰਕ ਭਾਸ਼ਾ, ਸੁਰੱਖਿਆ ਅਲਾਰਮ ਅਤੇ ਨਿੱਜੀ ਸੀਮਾ ਸੁਰੱਖਿਆ।',
+      legalTitle: 'ਕਾਨੂੰਨੀ ਅਧਿਕਾਰ ਅਤੇ ਸਬੂਤ',
+      legalDesc: 'ਜ਼ੀਰੋ ਐਫਆਈਆਰ ਅਧਿਕਾਰ, ਡਿਜੀਟਲ ਆਡੀਓ/ਵੀਡੀਓ ਸਬੂਤ ਸੰਭਾਲ ਅਤੇ ਤੁਰੰਤ ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰਨ ਬਾਰੇ ਜਾਣਕਾਰੀ।'
     },
     safetyTips: {
       title: 'ਨਿੱਜੀ ਸੁਰੱਖਿਆ ਸੁਝਾਅ',
@@ -345,7 +369,15 @@ export const TRANSLATIONS = {
       onlineTitle: 'ಆನ್‌ಲೈನ್ ಸುರಕ್ಷತೆ',
       onlineDesc: 'ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ, ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಮತ್ತು ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮ ಗೌಪ್ಯತೆಯನ್ನು ರಕ್ಷಿಸಲು ಸಲಹೆಗಳು.',
       emergencyTitle: 'ತುರ್ತು ಸನ್ನದ್ಧತೆ',
-      emergencyDesc: 'ಅನಿರೀಕ್ಷಿತ ಸಂದರ್ಭಗಳಿಗೆ ಸಿದ್ಧರಾಗಿರಲು ಸಾಮಾನ್ಯ ಮಾಹಿತಿ ಮತ್ತು ಪ್ರಾಯೋಗಿಕ ಸಲಹೆ.'
+      emergencyDesc: 'ಅನಿರೀಕ್ಷಿತ ಸಂದರ್ಭಗಳಿಗೆ ಸಿದ್ಧರಾಗಿರಲು ಸಾಮಾನ್ಯ ಮಾಹಿತಿ ಮತ್ತು ಪ್ರಾಯೋಗಿಕ ಸಲಹೆ.',
+      workplaceTitle: 'ಕೆಲಸದ ಸ್ಥಳ ಮತ್ತು ಕ್ಯಾಂಪಸ್ ಸುರಕ್ಷತೆ',
+      workplaceDesc: 'ತಡರಾತ್ರಿಯ ಪ್ರಯಾಣ, POSH ಜಾಗೃತಿ, ಬಡ್ಡಿ ಚೆಕ್-ಇನ್‌ಗಳು ಮತ್ತು ಸುರಕ್ಷಿತ ನಿರ್ಗಮನ ಕ್ರಮಗಳು.',
+      homeTitle: 'ಮನೆ ಮತ್ತು ವಸತಿ ಸುರಕ್ಷತೆ',
+      homeDesc: 'ಬಾಗಿಲು ಮತ್ತು ಸಂದರ್ಶಕರ ಪರಿಶೀಲನೆ, ಒಂಟಿಯಾಗಿ ವಾಸಿಸುವ ಸುರಕ್ಷತೆ ಮತ್ತು ಮನೆ ತುರ್ತು ಸನ್ನದ್ಧತೆ.',
+      defenseTitle: 'ಸ್ವರಕ್ಷಣೆ ಮತ್ತು ಜಾಗರೂಕತೆ',
+      defenseDesc: 'ಪರಿಸ್ಥಿತಿ ಶಾಂತಗೊಳಿಸುವ ತಂತ್ರಗಳು, ಆತ್ಮವಿಶ್ವಾಸದ ದೇಹ ಭಾಷೆ ಮತ್ತು ವೈಯಕ್ತಿಕ ಸುರಕ್ಷತಾ ಅಲಾರಂಗಳು.',
+      legalTitle: 'ಕಾನೂನು ಹಕ್ಕುಗಳು ಮತ್ತು ಸಾಕ್ಷ್ಯ',
+      legalDesc: 'ಜೀರೋ ಎಫ್‌ಐಆರ್ ಹಕ್ಕುಗಳು, ಆಡಿಯೋ/ವೀಡಿಯೋ ಸಾಕ್ಷ್ಯ ಸಂರಕ್ಷಣೆ ಮತ್ತು ತ್ವರಿತ ದೂರು ದಾಖಲಿಸುವ ಮಾರ್ಗದರ್ಶನ.'
     },
     safetyTips: {
       title: 'ವೈಯಕ್ತಿಕ ಸುರಕ್ಷತಾ ಸಲಹೆಗಳು',
@@ -443,7 +475,15 @@ export const TRANSLATIONS = {
       onlineTitle: 'Seguridad en Línea',
       onlineDesc: 'Recomendaciones digitales para proteger información personal, contraseñas y privacidad en redes sociales.',
       emergencyTitle: 'Preparación para Emergencias',
-      emergencyDesc: 'Consejos prácticos para estar preparada ante imprevistos y actuar con rapidez.'
+      emergencyDesc: 'Consejos prácticos para estar preparada ante imprevistos y actuar con rapidez.',
+      workplaceTitle: 'Seguridad Laboral y Campus',
+      workplaceDesc: 'Protocolos para traslados nocturnos, concientización POSH, acompañamiento y salidas seguras.',
+      homeTitle: 'Seguridad en el Hogar',
+      homeDesc: 'Hábitos para verificar visitas, entregas seguras, vivir sola con tranquilidad y salidas de emergencia.',
+      defenseTitle: 'Autodefensa y Vigilancia',
+      defenseDesc: 'Estrategias de desescalada, lenguaje corporal firme, alarmas personales y protección de límites.',
+      legalTitle: 'Derechos Legales y Evidencia',
+      legalDesc: 'Guía sobre derechos de denuncia inmediata, preservación de audio/video y reportes oficiales rápidos.'
     },
     safetyTips: {
       title: 'Consejos de Seguridad Personal',
@@ -541,7 +581,15 @@ export const TRANSLATIONS = {
       onlineTitle: 'ऑनलाइन सुरक्षा',
       onlineDesc: 'निजी डेटा, पासवर्ड अर सोशल मीडिया गोपनीयता बचावण री सळाह।',
       emergencyTitle: 'इमरजेंसी तैयारी',
-      emergencyDesc: 'अचानक आवण आळे संकट सूं निपटण अर तैयार रैवण री व्यावहारिक सळाह।'
+      emergencyDesc: 'अचानक आवण आळे संकट सूं निपटण अर तैयार रैवण री व्यावहारिक सळाह।',
+      workplaceTitle: 'काम री जगाह अर कॉलेज सुरक्षा',
+      workplaceDesc: 'देर सांझ आवण-जावण, POSH जाणकारी, साथी चेक-इन अर सुरक्षित निकास रा नियम।',
+      homeTitle: 'घर अर आवास री सुरक्षा',
+      homeDesc: 'दरवाजा अर आवण वाळां री जांच, एकला रैवण री सुरक्षा अर डिलीवरी सावधानी।',
+      defenseTitle: 'खुद री रक्षा अर सतर्कता',
+      defenseDesc: 'माहौल शांत करण रा तरीका, मजबूत हावभाव, सुरक्षा अलार्म अर सीमा बचाव।',
+      legalTitle: 'कानूनी हक अर सबूत',
+      legalDesc: 'जीरो एफआईआर रो हक, ऑडियो/वीडियो सबूत संभाळ अर तुरंत शिकायत दर्ज करण री जाणकारी।'
     },
     safetyTips: {
       title: 'निजी सुरक्षा सळाह',
