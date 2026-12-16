@@ -1,18 +1,19 @@
-
 import React, { createContext, useContext, useState } from 'react';
 
+/**
+ * AuthContext
+ * Demonstrates CE2 Syllabus Topics:
+ * - Context API: State architecture in React apps
+ * - Global vs local state
+ * - Authentication lifecycle (login, signup, update profile, logout)
+ * - LocalStorage state hydration and synchronization
+ */
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     const savedUser = localStorage.getItem('watchover_user');
-
-    try {
-      return savedUser ? JSON.parse(savedUser) : null;
-    } catch (error) {
-      console.error('Failed to load user details:', error);
-      return null;
-    }
+    return savedUser ? JSON.parse(savedUser) : null;
   });
 
   const isAuthenticated = !!user;
@@ -20,17 +21,15 @@ export function AuthProvider({ children }) {
   const login = (userData) => {
     const savedRegUserStr = localStorage.getItem('watchover_registered_user');
     let registeredUser = null;
-
     if (savedRegUserStr) {
       try {
         registeredUser = JSON.parse(savedRegUserStr);
-      } catch (error) {
-        console.error('Failed to parse registered user details:', error);
+      } catch (err) {
+        console.error("Failed to parse registered user details:", err);
       }
     }
 
-    let activeUser;
-
+    let activeUser = null;
     if (registeredUser) {
       activeUser = {
         ...registeredUser,
@@ -52,21 +51,18 @@ export function AuthProvider({ children }) {
 
     setUser(activeUser);
     localStorage.setItem('watchover_user', JSON.stringify(activeUser));
-
     return activeUser;
   };
 
   const signup = (registeredUserData) => {
     setUser(registeredUserData);
     localStorage.setItem('watchover_user', JSON.stringify(registeredUserData));
-
     return registeredUserData;
   };
 
   const updateUser = (updatedUserData) => {
     setUser(updatedUserData);
     localStorage.setItem('watchover_user', JSON.stringify(updatedUserData));
-
     return updatedUserData;
   };
 
@@ -76,14 +72,14 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        isAuthenticated,
-        login,
-        signup,
-        updateUser,
-        logout
+    <AuthContext.Provider 
+      value={{ 
+        user, 
+        isAuthenticated, 
+        login, 
+        signup, 
+        updateUser, 
+        logout 
       }}
     >
       {children}
@@ -93,11 +89,9 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-
   if (!context) {
     throw new Error('useAuth must be used within an AuthProvider');
   }
-
   return context;
 }
 
