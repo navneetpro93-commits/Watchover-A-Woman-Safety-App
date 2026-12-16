@@ -1,23 +1,25 @@
 import React, { useState } from 'react';
-import {
-  Settings as SettingsIcon,
-  Sun,
-  Moon,
-  User,
-  Mail,
-  Phone,
-  PhoneCall,
-  ShieldAlert,
-  Bell,
-  CheckCircle,
-  Save,
-  Sliders,
+import { 
+  Settings as SettingsIcon, 
+  Sun, 
+  Moon, 
+  User, 
+  Mail, 
+  Phone, 
+  PhoneCall, 
+  ShieldAlert, 
+  Bell, 
+  CheckCircle, 
+  Save, 
+  Sliders, 
   Check,
   Plus,
   Trash2,
   AlertCircle,
-  ArrowRightLeft
+  ArrowRightLeft,
+  Globe
 } from 'lucide-react';
+import { useLanguage } from '../utils/useLanguage';
 
 /**
  * Settings Page Component
@@ -26,7 +28,7 @@ import {
  * 2. Radio button selection for Theme (Light Mode vs Dark Mode)
  * 3. Primary & Alternative phone number fields
  * 4. Privacy & notification settings
- *
+ * 
  * @param {Object} props
  * @param {Object} props.user - Current user object
  * @param {Function} props.onUpdateUser - Callback function to update user state in App
@@ -34,19 +36,23 @@ import {
  * @param {Function} props.onToggleDarkMode - Callback function to toggle theme
  */
 function Settings({ user, onUpdateUser, darkMode, onToggleDarkMode }) {
+  const { language, setLanguage, t } = useLanguage();
   const [activeTab, setActiveTab] = useState('profile');
   const [selectedTheme, setSelectedTheme] = useState(darkMode ? 'dark' : 'light');
 
   // Profile form states
   const [name, setName] = useState(user?.name || 'WatchOver Member');
   const [email, setEmail] = useState(user?.email || 'user@watchover.org');
-const [phone, setPhone] = useState(user?.phone || '');
-const [altPhone, setAltPhone] = useState(user?.altPhone || '');
-
+  const [phone, setPhone] = useState(user?.phone || '+91 98765 43210');
+  const [altPhone, setAltPhone] = useState(user?.altPhone || '+91 98765 01234');
+  
   // Dynamic Multiple Emergency Contacts State Array
   const [emergencyContacts, setEmergencyContacts] = useState(
-  user?.emergencyContacts || []
-);
+    user?.emergencyContacts || [
+      { id: 1, name: 'Primary Guardian', phone: '+91 91234 56789' },
+      { id: 2, name: 'Secondary Contact', phone: '+91 98765 00000' }
+    ]
+  );
 
   // Helper validations & strict input sanitizers
   const isOnlyNumbers = (str) => /^\d[\d\s+\-()]*$/.test(str.trim()) && str.trim().length > 0;
@@ -73,6 +79,7 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
   // Preferences toggles
   const [notifications, setNotifications] = useState(user?.notifications ?? true);
   const [locationPermission, setLocationPermission] = useState(user?.locationPermission ?? true);
+  const [discreetNotifications, setDiscreetNotifications] = useState(user?.discreetNotifications ?? false);
 
   // Success feedback state
   const [successMessage, setSuccessMessage] = useState('');
@@ -136,6 +143,7 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
       emergencyContacts,
       notifications,
       locationPermission,
+      discreetNotifications,
       theme: selectedTheme
     };
 
@@ -143,7 +151,7 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
       onUpdateUser(updatedUser);
     }
 
-    setSuccessMessage('Settings updated successfully!');
+    setSuccessMessage(t.settings.saveSuccess);
     setTimeout(() => {
       setSuccessMessage('');
     }, 3000);
@@ -156,11 +164,11 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
         <div className="compact-settings-header">
           <div className="compact-title-group">
             <SettingsIcon size={24} className="compact-settings-icon" />
-            <h1 className="compact-settings-title">Settings</h1>
+            <h1 className="compact-settings-title">{t.settings.title}</h1>
           </div>
 
           <button onClick={handleSaveSettings} className="btn-primary compact-save-btn">
-            <Save size={18} /> Save Changes
+            <Save size={18} /> {t.settings.saveBtn}
           </button>
         </div>
 
@@ -184,32 +192,39 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
         <div className="professional-settings-layout">
           {/* Settings Sidebar Nav */}
           <div className="settings-sidebar">
-            <button
+            <button 
               className={`sidebar-tab-btn ${activeTab === 'profile' ? 'active' : ''}`}
               onClick={() => setActiveTab('profile')}
             >
-              <User size={22} /> Profile & Contacts
+              <User size={22} /> {t.settings.tabProfile}
             </button>
 
-            <button
+            <button 
               className={`sidebar-tab-btn ${activeTab === 'emergency' ? 'active' : ''}`}
               onClick={() => setActiveTab('emergency')}
             >
-              <ShieldAlert size={22} /> Emergency Contacts ({emergencyContacts.length})
+              <ShieldAlert size={22} /> {t.settings.tabContacts} ({emergencyContacts.length})
             </button>
 
-            <button
+            <button 
+              className={`sidebar-tab-btn ${activeTab === 'language' ? 'active' : ''}`}
+              onClick={() => setActiveTab('language')}
+            >
+              <Globe size={22} /> {t.settings.tabLanguage}
+            </button>
+
+            <button 
               className={`sidebar-tab-btn ${activeTab === 'appearance' ? 'active' : ''}`}
               onClick={() => setActiveTab('appearance')}
             >
-              <Sliders size={22} /> Appearance & Theme
+              <Sliders size={22} /> {t.settings.tabAppearance}
             </button>
 
-            <button
+            <button 
               className={`sidebar-tab-btn ${activeTab === 'privacy' ? 'active' : ''}`}
               onClick={() => setActiveTab('privacy')}
             >
-              <Bell size={22} /> Notifications & Privacy
+              <Bell size={22} /> {t.settings.tabPrivacy}
             </button>
           </div>
 
@@ -288,7 +303,7 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
                           id="setting-alt-phone"
                           value={altPhone}
                           onChange={(e) => handlePhoneInputChange(setAltPhone, e.target.value)}
-                          placeholder="Enter your mobile number"
+                          placeholder="+91 98765 01234"
                           required
                         />
                       </div>
@@ -356,8 +371,8 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
                         </div>
                       </div>
 
-                      <button
-                        type="button"
+                      <button 
+                        type="button" 
                         className="btn-primary add-contact-btn"
                         onClick={handleAddEmergencyContact}
                       >
@@ -396,8 +411,8 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
                                 </div>
                               </div>
 
-                              <button
-                                type="button"
+                              <button 
+                                type="button" 
                                 className="remove-contact-btn"
                                 onClick={() => handleRemoveContact(contact.id)}
                                 title="Remove Contact"
@@ -417,7 +432,172 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
                 </div>
               )}
 
-              {/* Tab 3: Appearance & Theme */}
+              {/* Tab 3: Platform Language Selection */}
+              {(activeTab === 'language' || activeTab === 'all') && (
+                <div className="prof-settings-card">
+                  <div className="prof-card-title">
+                    <Globe size={22} className="card-title-icon" />
+                    <div>
+                      <h3>{t.settings.languageCardTitle}</h3>
+                      <p>{t.settings.languageCardDesc}</p>
+                    </div>
+                  </div>
+
+                  <div className="theme-radio-grid">
+                    {/* English */}
+                    <label 
+                      className={`theme-radio-card ${language === 'en' ? 'selected' : ''}`}
+                      onClick={() => setLanguage('en')}
+                    >
+                      <div className="radio-card-top">
+                        <input
+                          type="radio"
+                          name="languageChoice"
+                          value="en"
+                          checked={language === 'en'}
+                          onChange={() => setLanguage('en')}
+                          className="theme-radio-input"
+                        />
+                        <div className="radio-icon-box light-box" style={{ fontSize: '1.4rem' }}>
+                          🇬🇧
+                        </div>
+                        {language === 'en' && (
+                          <span className="selected-check-badge"><Check size={14} /> {t.settings.activeBadge}</span>
+                        )}
+                      </div>
+                      <h4>{t.settings.langEnTitle}</h4>
+                      <p>{t.settings.langEnDesc}</p>
+                    </label>
+
+                    {/* Hindi */}
+                    <label 
+                      className={`theme-radio-card ${language === 'hi' ? 'selected' : ''}`}
+                      onClick={() => setLanguage('hi')}
+                    >
+                      <div className="radio-card-top">
+                        <input
+                          type="radio"
+                          name="languageChoice"
+                          value="hi"
+                          checked={language === 'hi'}
+                          onChange={() => setLanguage('hi')}
+                          className="theme-radio-input"
+                        />
+                        <div className="radio-icon-box light-box" style={{ fontSize: '1.4rem' }}>
+                          🇮🇳
+                        </div>
+                        {language === 'hi' && (
+                          <span className="selected-check-badge"><Check size={14} /> {t.settings.activeBadge}</span>
+                        )}
+                      </div>
+                      <h4>{t.settings.langHiTitle}</h4>
+                      <p>{t.settings.langHiDesc}</p>
+                    </label>
+
+                    {/* Punjabi */}
+                    <label 
+                      className={`theme-radio-card ${language === 'pa' ? 'selected' : ''}`}
+                      onClick={() => setLanguage('pa')}
+                    >
+                      <div className="radio-card-top">
+                        <input
+                          type="radio"
+                          name="languageChoice"
+                          value="pa"
+                          checked={language === 'pa'}
+                          onChange={() => setLanguage('pa')}
+                          className="theme-radio-input"
+                        />
+                        <div className="radio-icon-box light-box" style={{ fontSize: '1.4rem' }}>
+                          🌾
+                        </div>
+                        {language === 'pa' && (
+                          <span className="selected-check-badge"><Check size={14} /> {t.settings.activeBadge}</span>
+                        )}
+                      </div>
+                      <h4>{t.settings.langPaTitle}</h4>
+                      <p>{t.settings.langPaDesc}</p>
+                    </label>
+
+                    {/* Kannada */}
+                    <label 
+                      className={`theme-radio-card ${language === 'kn' ? 'selected' : ''}`}
+                      onClick={() => setLanguage('kn')}
+                    >
+                      <div className="radio-card-top">
+                        <input
+                          type="radio"
+                          name="languageChoice"
+                          value="kn"
+                          checked={language === 'kn'}
+                          onChange={() => setLanguage('kn')}
+                          className="theme-radio-input"
+                        />
+                        <div className="radio-icon-box light-box" style={{ fontSize: '1.4rem' }}>
+                          🌺
+                        </div>
+                        {language === 'kn' && (
+                          <span className="selected-check-badge"><Check size={14} /> {t.settings.activeBadge}</span>
+                        )}
+                      </div>
+                      <h4>{t.settings.langKnTitle || 'ಕನ್ನಡ (Kannada)'}</h4>
+                      <p>{t.settings.langKnDesc || 'ಎಲ್ಲಾ ಪುಟಗಳು ಮತ್ತು ಸಾಧನಗಳಿಗಾಗಿ ಕನ್ನಡ ಇಂಟರ್ಫೇಸ್.'}</p>
+                    </label>
+
+                    {/* Spanish */}
+                    <label 
+                      className={`theme-radio-card ${language === 'es' ? 'selected' : ''}`}
+                      onClick={() => setLanguage('es')}
+                    >
+                      <div className="radio-card-top">
+                        <input
+                          type="radio"
+                          name="languageChoice"
+                          value="es"
+                          checked={language === 'es'}
+                          onChange={() => setLanguage('es')}
+                          className="theme-radio-input"
+                        />
+                        <div className="radio-icon-box light-box" style={{ fontSize: '1.4rem' }}>
+                          🇪🇸
+                        </div>
+                        {language === 'es' && (
+                          <span className="selected-check-badge"><Check size={14} /> {t.settings.activeBadge}</span>
+                        )}
+                      </div>
+                      <h4>{t.settings.langEsTitle || 'Español (Spanish)'}</h4>
+                      <p>{t.settings.langEsDesc || 'Interfaz en español para todas las páginas, guías y herramientas de seguridad.'}</p>
+                    </label>
+
+                    {/* Rajasthani */}
+                    <label 
+                      className={`theme-radio-card ${language === 'raj' ? 'selected' : ''}`}
+                      onClick={() => setLanguage('raj')}
+                    >
+                      <div className="radio-card-top">
+                        <input
+                          type="radio"
+                          name="languageChoice"
+                          value="raj"
+                          checked={language === 'raj'}
+                          onChange={() => setLanguage('raj')}
+                          className="theme-radio-input"
+                        />
+                        <div className="radio-icon-box light-box" style={{ fontSize: '1.4rem' }}>
+                          🏜️
+                        </div>
+                        {language === 'raj' && (
+                          <span className="selected-check-badge"><Check size={14} /> {t.settings.activeBadge}</span>
+                        )}
+                      </div>
+                      <h4>{t.settings.langRajTitle || 'राजस्थानी (Rajasthani)'}</h4>
+                      <p>{t.settings.langRajDesc || 'सगळा पाना, मार्गदरसण अर सुरक्षा साधना खातर राजस्थानी इंटरफेस.'}</p>
+                    </label>
+                  </div>
+                </div>
+              )}
+
+              {/* Tab 4: Appearance & Theme */}
               {(activeTab === 'appearance' || activeTab === 'all') && (
                 <div className="prof-settings-card">
                   <div className="prof-card-title">
@@ -430,7 +610,7 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
 
                   <div className="theme-radio-grid">
                     {/* Light Mode Radio Card */}
-                    <label
+                    <label 
                       className={`theme-radio-card ${selectedTheme === 'light' ? 'selected' : ''}`}
                       onClick={() => handleThemeRadioChange('light')}
                     >
@@ -455,7 +635,7 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
                     </label>
 
                     {/* Dark Mode Radio Card */}
-                    <label
+                    <label 
                       className={`theme-radio-card ${selectedTheme === 'dark' ? 'selected' : ''}`}
                       onClick={() => handleThemeRadioChange('dark')}
                     >
@@ -500,10 +680,10 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
                         <p>Receive alerts for new safety tips and commute guidelines.</p>
                       </div>
                       <label className="toggle-switch">
-                        <input
-                          type="checkbox"
-                          checked={notifications}
-                          onChange={(e) => setNotifications(e.target.checked)}
+                        <input 
+                          type="checkbox" 
+                          checked={notifications} 
+                          onChange={(e) => setNotifications(e.target.checked)} 
                         />
                         <span className="toggle-slider"></span>
                       </label>
@@ -515,10 +695,25 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
                         <p>Allow WatchOver to access location data for commute safety.</p>
                       </div>
                       <label className="toggle-switch">
-                        <input
-                          type="checkbox"
-                          checked={locationPermission}
-                          onChange={(e) => setLocationPermission(e.target.checked)}
+                        <input 
+                          type="checkbox" 
+                          checked={locationPermission} 
+                          onChange={(e) => setLocationPermission(e.target.checked)} 
+                        />
+                        <span className="toggle-slider"></span>
+                      </label>
+                    </div>
+
+                    <div className="preference-item">
+                      <div>
+                        <strong>Discreet Notification Mode</strong>
+                        <p>Hide sensitive safety alert previews in notifications for added privacy.</p>
+                      </div>
+                      <label className="toggle-switch">
+                        <input 
+                          type="checkbox" 
+                          checked={discreetNotifications} 
+                          onChange={(e) => setDiscreetNotifications(e.target.checked)} 
                         />
                         <span className="toggle-slider"></span>
                       </label>
@@ -530,7 +725,7 @@ const [altPhone, setAltPhone] = useState(user?.altPhone || '');
               {/* Footer Save Button */}
               <div className="prof-settings-footer">
                 <button type="submit" className="btn-primary" style={{ padding: '14px 32px' }}>
-                  <Save size={18} /> Save All Settings
+                  <Save size={18} /> {t.settings.saveBtn}
                 </button>
               </div>
             </form>

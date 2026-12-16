@@ -8,7 +8,7 @@ import { Bookmark, BookmarkCheck } from 'lucide-react';
  * 1. Props receiving & usage
  * 2. Event handling (onClick callback)
  * 3. Conditional rendering for Save / Saved state
- *
+ * 
  * @param {Object} props
  * @param {number} props.id - Tip unique identifier
  * @param {string} props.title - Tip title

@@ -45,7 +45,8 @@ export function AuthProvider({ children }) {
         altPhone: userData.altPhone || '',
         emergencyContacts: [],
         notifications: true,
-        locationPermission: true
+        locationPermission: true,
+        discreetNotifications: false
       };
     }
 
