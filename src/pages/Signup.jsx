@@ -1,14 +1,8 @@
+
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { UserPlus, User, Mail, Lock } from 'lucide-react';
 
-/**
- * Signup Page Component
- * Demonstrates:
- * 1. Controlled form inputs with useState
- * 2. Basic form validation (password matching)
- * 3. Navigation redirection to Login
- */
 function Signup() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -43,17 +37,21 @@ function Signup() {
       return;
     }
 
-    // Load existing registered users from localStorage
+    // Get existing registered users
     let existingUsers = [];
+
     try {
       const stored = localStorage.getItem('watchover_users');
       existingUsers = stored ? JSON.parse(stored) : [];
-      if (!Array.isArray(existingUsers)) existingUsers = [];
+
+      if (!Array.isArray(existingUsers)) {
+        existingUsers = [];
+      }
     } catch {
       existingUsers = [];
     }
 
-    // Prevent duplicate registration with the same email
+    // Check if email already exists
     const alreadyExists = existingUsers.some(
       (u) => u.email && u.email.toLowerCase() === trimmedEmail
     );
@@ -64,6 +62,7 @@ function Signup() {
       return;
     }
 
+    // Create new user
     const newUser = {
       id: `user_${Date.now()}`,
       name: trimmedName,
@@ -79,6 +78,7 @@ function Signup() {
     };
 
     const updatedUsers = [...existingUsers, newUser];
+
     localStorage.setItem('watchover_users', JSON.stringify(updatedUsers));
 
     setMessage('Account created and saved! Redirecting to Login...');
@@ -93,6 +93,7 @@ function Signup() {
     <div className="auth-page page-section">
       <div className="container">
         <div className="auth-card">
+
           <div className="auth-header text-center">
             <div className="auth-icon">
               <UserPlus size={26} />
@@ -108,6 +109,7 @@ function Signup() {
           )}
 
           <form onSubmit={handleSubmit} className="auth-form">
+
             <div className="form-group">
               <label htmlFor="name">Full Name</label>
               <div className="input-wrapper">
@@ -171,6 +173,7 @@ function Signup() {
             <button type="submit" className="btn-primary auth-submit-btn">
               Sign Up
             </button>
+
           </form>
 
           <div className="auth-footer text-center">
@@ -181,6 +184,7 @@ function Signup() {
               </Link>
             </p>
           </div>
+
         </div>
       </div>
     </div>
