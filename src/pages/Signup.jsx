@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { UserPlus, User, Mail, Lock } from 'lucide-react';
@@ -33,16 +34,52 @@ function Signup() {
 
     if (password.length < 6) {
       setMessage('Password must be at least 6 characters long.');
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim().toLowerCase();
+
+    if (!trimmedName || !trimmedEmail || !password || !confirmPassword) {
+      setMessage('Please fill in all fields.');
       setIsSuccess(false);
       return;
     }
 
     if (password !== confirmPassword) {
       setMessage('Passwords do not match. Please try again.');
+    if (password.length < 6) {
+      setMessage('Password must be at least 6 characters long.');
       setIsSuccess(false);
       return;
     }
 
+    // Get existing registered users
+    let existingUsers = [];
+
+    try {
+      const stored = localStorage.getItem('watchover_users');
+      existingUsers = stored ? JSON.parse(stored) : [];
+
+      if (!Array.isArray(existingUsers)) {
+        existingUsers = [];
+      }
+    } catch {
+      existingUsers = [];
+    }
+
+    // Check if email already exists
+    const alreadyExists = existingUsers.some(
+      (u) => u.email && u.email.toLowerCase() === trimmedEmail
+    );
+
+    if (alreadyExists) {
+      setMessage('An account with this email already exists. Please log in.');
+    if (password !== confirmPassword) {
+      setMessage('Passwords do not match. Please try again.');
+      setIsSuccess(false);
+      return;
+    }
+
+    // Create new user
     // Load existing registered users from localStorage
     let existingUsers = [];
     try {
@@ -74,10 +111,14 @@ function Signup() {
       emergencyContacts: [],
       notifications: true,
       locationPermission: true,
+      discreetNotifications: false,
       createdAt: new Date().toISOString()
     };
 
     const updatedUsers = [...existingUsers, newUser];
+
+    localStorage.setItem('watchover_users', JSON.stringify(updatedUsers));
+
     localStorage.setItem('watchover_users', JSON.stringify(updatedUsers));
 
     setMessage('Account created and saved! Redirecting to Login...');
@@ -92,6 +133,7 @@ function Signup() {
     <div className="auth-page page-section">
       <div className="container">
         <div className="auth-card">
+
           <div className="auth-header text-center">
             <div className="auth-icon">
               <UserPlus size={26} />
@@ -107,6 +149,7 @@ function Signup() {
           )}
 
           <form onSubmit={handleSubmit} className="auth-form">
+
             <div className="form-group">
               <label htmlFor="name">Full Name</label>
               <div className="input-wrapper">
@@ -170,6 +213,7 @@ function Signup() {
             <button type="submit" className="btn-primary auth-submit-btn">
               Sign Up
             </button>
+
           </form>
 
           <div className="auth-footer text-center">
@@ -180,6 +224,7 @@ function Signup() {
               </Link>
             </p>
           </div>
+
         </div>
       </div>
     </div>
