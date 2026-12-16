@@ -76,6 +76,7 @@ function App() {
       notifications: userData.notifications !== undefined ? userData.notifications : true,
       locationPermission: userData.locationPermission !== undefined ? userData.locationPermission : true,
       discreetNotifications: userData.discreetNotifications !== undefined ? userData.discreetNotifications : false,
+      sosContactAlerts: userData.sosContactAlerts !== undefined ? userData.sosContactAlerts : true,
       avatarImage: userData.avatarImage || '',
       createdAt: userData.createdAt || new Date().toISOString()
     };

@@ -45,7 +45,8 @@ export function AuthProvider({ children }) {
         emergencyContacts: [],
         notifications: true,
         locationPermission: true,
-        discreetNotifications: false
+        discreetNotifications: false,
+        sosContactAlerts: true
       };
     }
 

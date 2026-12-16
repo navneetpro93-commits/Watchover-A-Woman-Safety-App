@@ -9,7 +9,7 @@ describe('Settings - Notifications & Privacy', () => {
     cleanup();
   });
 
-  it('renders three notification and privacy options and saves updates', () => {
+  it('renders four notification and privacy options and saves updates', () => {
     const onUpdateUser = vi.fn();
     render(
       <Provider store={store}>
@@ -19,7 +19,8 @@ describe('Settings - Notifications & Privacy', () => {
             email: 'test@watchover.org',
             notifications: true,
             locationPermission: true,
-            discreetNotifications: false
+            discreetNotifications: false,
+            sosContactAlerts: true
           }}
           onUpdateUser={onUpdateUser}
           darkMode={false}
@@ -33,15 +34,19 @@ describe('Settings - Notifications & Privacy', () => {
     expect(screen.getByText('Safety Alert Notifications')).toBeInTheDocument();
     expect(screen.getByText('Location Privacy Permission')).toBeInTheDocument();
     expect(screen.getByText('Discreet Notification Mode')).toBeInTheDocument();
+    expect(screen.getByText('Emergency SOS Contact Alerts')).toBeInTheDocument();
 
     const checkboxes = screen.getAllByRole('checkbox');
-    expect(checkboxes).toHaveLength(3);
+    expect(checkboxes).toHaveLength(4);
     expect(checkboxes[0]).toBeChecked();
     expect(checkboxes[1]).toBeChecked();
     expect(checkboxes[2]).not.toBeChecked();
+    expect(checkboxes[3]).toBeChecked();
 
     fireEvent.click(checkboxes[2]);
+    fireEvent.click(checkboxes[3]);
     expect(checkboxes[2]).toBeChecked();
+    expect(checkboxes[3]).not.toBeChecked();
 
     fireEvent.click(screen.getAllByRole('button', { name: /Save All Settings/i })[0]);
 
@@ -49,7 +54,8 @@ describe('Settings - Notifications & Privacy', () => {
       expect.objectContaining({
         notifications: true,
         locationPermission: true,
-        discreetNotifications: true
+        discreetNotifications: true,
+        sosContactAlerts: false
       })
     );
   });

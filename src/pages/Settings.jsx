@@ -80,6 +80,7 @@ function Settings({ user, onUpdateUser, darkMode, onToggleDarkMode }) {
   const [notifications, setNotifications] = useState(user?.notifications ?? true);
   const [locationPermission, setLocationPermission] = useState(user?.locationPermission ?? true);
   const [discreetNotifications, setDiscreetNotifications] = useState(user?.discreetNotifications ?? false);
+  const [sosContactAlerts, setSosContactAlerts] = useState(user?.sosContactAlerts ?? true);
 
   // Success feedback state
   const [successMessage, setSuccessMessage] = useState('');
@@ -144,6 +145,7 @@ function Settings({ user, onUpdateUser, darkMode, onToggleDarkMode }) {
       notifications,
       locationPermission,
       discreetNotifications,
+      sosContactAlerts,
       theme: selectedTheme
     };
 
@@ -714,6 +716,21 @@ function Settings({ user, onUpdateUser, darkMode, onToggleDarkMode }) {
                           type="checkbox" 
                           checked={discreetNotifications} 
                           onChange={(e) => setDiscreetNotifications(e.target.checked)} 
+                        />
+                        <span className="toggle-slider"></span>
+                      </label>
+                    </div>
+
+                    <div className="preference-item">
+                      <div>
+                        <strong>Emergency SOS Contact Alerts</strong>
+                        <p>Automatically notify saved emergency contacts when an SOS alert is triggered.</p>
+                      </div>
+                      <label className="toggle-switch">
+                        <input 
+                          type="checkbox" 
+                          checked={sosContactAlerts} 
+                          onChange={(e) => setSosContactAlerts(e.target.checked)} 
                         />
                         <span className="toggle-slider"></span>
                       </label>

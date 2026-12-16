@@ -75,6 +75,7 @@ function Signup() {
       notifications: true,
       locationPermission: true,
       discreetNotifications: false,
+      sosContactAlerts: true,
       createdAt: new Date().toISOString()
     };
 
