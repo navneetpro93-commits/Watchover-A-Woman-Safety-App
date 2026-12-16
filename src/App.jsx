@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -11,138 +13,308 @@ import Home from './pages/Home';
 import Services from './pages/Services';
 import ServiceDetail from './pages/ServiceDetail';
 import SafetyTips from './pages/SafetyTips';
+import SafetyKit from './pages/SafetyKit';
+import Incidents from './pages/Incidents';
+import FakeCall from './pages/FakeCall';
+import AudioVault from './pages/AudioVault';
+import EmergencyNumbers from './pages/EmergencyNumbers';
 import Profile from './pages/Profile';
 import Settings from './pages/Settings';
 import NotFound from './pages/NotFound';
+
 import SosModal from './components/SosModal';
+import { useToast } from './context/ToastContext';
 
-import { ThemeProvider, useTheme } from './context/ThemeContext';
-import { AuthProvider, useAuth } from './context/AuthContext';
+function App() {
+  const toast = useToast();
 
-/**
- * AppContent Component
- * Consumes global AuthContext and ThemeContext via custom hooks (useAuth, useTheme).
- * Eliminates prop-drilling across routes, navbar, and protected views.
- */
-function AppContent() {
+  // Logged-in user
+  const [user, setUser] = useState(() => {
+    const savedUser = localStorage.getItem('watchover_user');
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
+
+  // SOS modal
   const [isSosOpen, setIsSosOpen] = useState(false);
-  const { user, isAuthenticated, login, signup, updateUser, logout } = useAuth();
-  const { darkMode, toggleDarkMode } = useTheme();
+
+  // Theme
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem('watchover_theme') === 'dark';
+  });
+
+  // Apply theme
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('watchover_theme', 'dark');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+      localStorage.setItem('watchover_theme', 'light');
+    }
+  }, [darkMode]);
+
+  const handleToggleDarkMode = () => {
+    setDarkMode(prev => !prev);
+  };
+
+  const isAuthenticated = !!user;
+
+  // Login
+  const handleLogin = (userData) => {
+    const activeUser = {
+      id: userData.id || `user_${Date.now()}`,
+      name: userData.name || 'WatchOver Member',
+      email: userData.email || 'user@watchover.org',
+      phone: userData.phone || '',
+      altPhone: userData.altPhone || '',
+      emergencyContacts: Array.isArray(userData.emergencyContacts)
+        ? userData.emergencyContacts
+        : [],
+      notifications: userData.notifications !== undefined
+        ? userData.notifications
+        : true,
+      locationPermission: userData.locationPermission !== undefined
+        ? userData.locationPermission
+        : true,
+      discreetNotifications: userData.discreetNotifications !== undefined
+        ? userData.discreetNotifications
+        : false,
+      avatarImage: userData.avatarImage || '',
+      createdAt: userData.createdAt || new Date().toISOString()
+    };
+
+    setUser(activeUser);
+    localStorage.setItem('watchover_user', JSON.stringify(activeUser));
+
+    toast.success(`Welcome back, ${activeUser.name}! Session authenticated.`, {
+      title: 'Login Successful'
+    });
+  };
+
+  // Update user and save settings
+  const handleUpdateUser = (updatedUserData) => {
+    setUser(updatedUserData);
+    localStorage.setItem('watchover_user', JSON.stringify(updatedUserData));
+
+    try {
+      const stored = localStorage.getItem('watchover_users');
+      const users = stored ? JSON.parse(stored) : [];
+
+      if (Array.isArray(users)) {
+        const updatedList = users.map((u) =>
+          u.email &&
+          updatedUserData.email &&
+          u.email.toLowerCase() === updatedUserData.email.toLowerCase()
+            ? { ...u, ...updatedUserData, password: u.password }
+            : u
+        );
+
+        localStorage.setItem('watchover_users', JSON.stringify(updatedList));
+      }
+    } catch (err) {
+      console.error('Failed to sync updated user:', err);
+    }
+
+    toast.info('Personal safety profile and guardian details saved.', {
+      title: 'Settings Updated'
+    });
+  };
+
+  // Logout
+  const handleLogout = () => {
+    setUser(null);
+    localStorage.removeItem('watchover_user');
+
+    toast.warning('You have signed out of your WatchOver account.', {
+      title: 'Logged Out'
+    });
+  };
 
   return (
     <Router>
-      <Navbar onOpenSos={() => setIsSosOpen(true)} />
+      <Navbar
+        isAuthenticated={isAuthenticated}
+        onLogout={handleLogout}
+        darkMode={darkMode}
+        onToggleDarkMode={handleToggleDarkMode}
+        onOpenSos={() => setIsSosOpen(true)}
+      />
+
       <main>
         <Routes>
-          {/* Public Pages Accessible Before Login */}
-          <Route 
-            path="/about" 
-            element={<About isAuthenticated={isAuthenticated} />} 
-          />
-          <Route 
-            path="/login" 
-            element={
-              isAuthenticated ? <Navigate to="/home" replace /> : <Login onLogin={login} />
-            } 
-          />
-          <Route 
-            path="/signup" 
-            element={
-              isAuthenticated ? <Navigate to="/home" replace /> : <Signup onSignup={signup} />
-            } 
+
+          {/* Public Pages */}
+          <Route
+            path="/about"
+            element={<About isAuthenticated={isAuthenticated} />}
           />
 
-          {/* Protected Routes (Require Login to Access Further) */}
-          <Route 
-            path="/home" 
+          <Route
+            path="/login"
             element={
-              <ProtectedRoute>
-                <Home />
-              </ProtectedRoute>
-            } 
+              isAuthenticated
+                ? <Navigate to="/home" replace />
+                : <Login onLogin={handleLogin} />
+            }
           />
-          <Route 
-            path="/services" 
+
+          <Route
+            path="/signup"
             element={
-              <ProtectedRoute>
+              isAuthenticated
+                ? <Navigate to="/home" replace />
+                : <Signup />
+            }
+          />
+
+          {/* Protected Pages */}
+          <Route
+            path="/helpline"
+            element={
+              <ProtectedRoute isAuthenticated={isAuthenticated}>
+                <EmergencyNumbers />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/helplines"
+            element={<Navigate to="/helpline" replace />}
+          />
+
+          <Route
+            path="/emergency-numbers"
+            element={<Navigate to="/helpline" replace />}
+          />
+
+          <Route
+            path="/home"
+            element={
+              <ProtectedRoute isAuthenticated={isAuthenticated}>
+                <Home user={user} />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/services"
+            element={
+              <ProtectedRoute isAuthenticated={isAuthenticated}>
                 <Services />
               </ProtectedRoute>
-            } 
+            }
           />
-          <Route 
-            path="/services/:serviceId" 
+
+          <Route
+            path="/services/:serviceId"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute isAuthenticated={isAuthenticated}>
                 <ServiceDetail />
               </ProtectedRoute>
-            } 
+            }
           />
-          <Route 
-            path="/safety-tips" 
+
+          <Route
+            path="/safety-tips"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute isAuthenticated={isAuthenticated}>
                 <SafetyTips />
               </ProtectedRoute>
-            } 
+            }
           />
-          <Route 
-            path="/profile" 
+
+          <Route
+            path="/safety-kit"
             element={
-              <ProtectedRoute>
-                <Profile user={user} onLogout={logout} />
+              <ProtectedRoute isAuthenticated={isAuthenticated}>
+                <SafetyKit />
               </ProtectedRoute>
-            } 
+            }
           />
-          <Route 
-            path="/settings" 
+
+          <Route
+            path="/incidents"
             element={
-              <ProtectedRoute>
-                <Settings 
-                  user={user} 
-                  onUpdateUser={updateUser} 
-                  darkMode={darkMode}
-                  onToggleDarkMode={toggleDarkMode}
+              <ProtectedRoute isAuthenticated={isAuthenticated}>
+                <Incidents user={user} />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/fake-call"
+            element={
+              <ProtectedRoute isAuthenticated={isAuthenticated}>
+                <FakeCall />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/audio-vault"
+            element={
+              <ProtectedRoute isAuthenticated={isAuthenticated}>
+                <AudioVault />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute isAuthenticated={isAuthenticated}>
+                <Profile
+                  user={user}
+                  onUpdateUser={handleUpdateUser}
+                  onLogout={handleLogout}
                 />
               </ProtectedRoute>
-            } 
+            }
           />
 
-          {/* Default Root Redirect */}
-          <Route 
-            path="/" 
-            element={<Navigate to={isAuthenticated ? "/home" : "/about"} replace />} 
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute isAuthenticated={isAuthenticated}>
+                <Settings
+                  user={user}
+                  onUpdateUser={handleUpdateUser}
+                  darkMode={darkMode}
+                  onToggleDarkMode={handleToggleDarkMode}
+                />
+              </ProtectedRoute>
+            }
           />
 
-          {/* Catch-all Fallback Route */}
-          <Route 
-            path="*" 
-            element={<NotFound isAuthenticated={isAuthenticated} />} 
+          {/* Default Page */}
+          <Route
+            path="/"
+            element={
+              <Navigate
+                to={isAuthenticated ? '/home' : '/about'}
+                replace
+              />
+            }
           />
+
+          {/* 404 Page */}
+          <Route
+            path="*"
+            element={<NotFound isAuthenticated={isAuthenticated} />}
+          />
+
         </Routes>
       </main>
+
       <Footer />
-      <SosModal 
-        isOpen={isSosOpen} 
-        onClose={() => setIsSosOpen(false)} 
+
+      <SosModal
+        isOpen={isSosOpen}
+        onClose={() => setIsSosOpen(false)}
+        user={user}
       />
     </Router>
   );
 }
 
-/**
- * Root Application Component
- * Wraps the application tree in Global ThemeProvider and AuthProvider.
- * Fulfills syllabus: Context API, State architecture in React apps, Global vs local state.
- */
-function App() {
-  return (
-    <ThemeProvider>
-      <AuthProvider>
-        <AppContent />
-      </AuthProvider>
-    </ThemeProvider>
-  );
-}
-
 export default App;
-
