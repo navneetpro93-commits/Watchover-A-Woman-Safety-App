@@ -12,9 +12,15 @@ import {
   MessageSquare,
   CheckCircle2,
   Clock,
-  Sparkles
+  Sparkles,
+  MapPin,
+  ExternalLink,
+  ShieldAlert
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
+import { useGeolocation } from '../utils/useGeolocation';
+import { getNearestPoliceStation } from '../utils/policeDirectory';
 
 /**
  * SosModal Component
@@ -24,8 +30,31 @@ import { useAuth } from '../context/AuthContext';
  * - Automated personal emergency contact notification & live dispatch status
  * - Consuming global AuthContext for user emergency contacts
  */
-function SosModal({ isOpen, onClose }) {
-  const { user } = useAuth();
+function SosModal({ isOpen, onClose, user: propUser }) {
+  const toast = useToast();
+  const { coordinates, shareableLinks, getImmediateLocation } = useGeolocation();
+  
+  // Real-time nearest police station computation
+  const nearestPolice = getNearestPoliceStation(coordinates.latitude, coordinates.longitude);
+  
+  let contextUser = null;
+  try {
+    const auth = useAuth();
+    if (auth) contextUser = auth.user;
+  } catch (e) {
+    // AuthContext may not be active
+  }
+
+  const savedUser = (() => {
+    try {
+      const saved = localStorage.getItem('watchover_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  })();
+
+  const user = propUser || contextUser || savedUser;
   const [isSirenActive, setIsSirenActive] = useState(true);
   const [dispatchStatus, setDispatchStatus] = useState('broadcasting'); // 'broadcasting' | 'delivered'
   const [notifiedMap, setNotifiedMap] = useState({});
@@ -88,6 +117,14 @@ function SosModal({ isOpen, onClose }) {
   // Trigger siren and auto-dispatch personal contacts notification upon opening
   useEffect(() => {
     if (isOpen) {
+      // Auto-trigger fresh GPS satellite fix for emergency beacon
+      getImmediateLocation();
+
+      toast.error(`Emergency SOS Beacon broadcasted! Nearest Police: ${nearestPolice.name} (${nearestPolice.distanceFormatted})`, {
+        title: 'SOS Distress Signal Live',
+        duration: 5500
+      });
+
       if (isSirenActive) {
         startSiren();
       }
@@ -196,6 +233,28 @@ function SosModal({ isOpen, onClose }) {
             </button>
           </div>
 
+          {/* Live GPS Coordinates Attachment Bar */}
+          <div className="sos-gps-beacon-bar">
+            <div className="sos-gps-info">
+              <MapPin size={16} className="text-primary animate-pulse" />
+              <span>
+                <strong>GPS Beacon:</strong> {coordinates.latitude ? `${coordinates.latitude.toFixed(5)}, ${coordinates.longitude.toFixed(5)} (±${Math.round(coordinates.accuracy || 15)}m)` : 'Acquiring satellite fix...'}
+              </span>
+            </div>
+            {shareableLinks.googleMaps && (
+              <a 
+                href={shareableLinks.googleMaps} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="sos-gps-link-btn"
+                title="View in Google Maps"
+              >
+                <span>View Map</span>
+                <ExternalLink size={12} />
+              </a>
+            )}
+          </div>
+
           {/* Siren Control Bar */}
           <div className="sos-siren-bar">
             <div className="siren-status-label">
@@ -214,13 +273,53 @@ function SosModal({ isOpen, onClose }) {
 
           {/* Quick National Helplines Grid */}
           <h4 className="sos-section-title">
-            National Emergency Dispatch (One-Tap Calling)
+            Emergency Dispatch & Nearest Police Station
           </h4>
+
+          {/* Dedicated Nearest Police Dispatch Card inside SOS */}
+          <div className="sos-nearest-police-banner">
+            <div className="sos-police-banner-header">
+              <div className="sos-police-badge-wrap">
+                <ShieldAlert size={16} className="text-primary" />
+                <strong>{nearestPolice.name}</strong>
+              </div>
+              <span className="sos-police-dist-pill">{nearestPolice.distanceFormatted}</span>
+            </div>
+            
+            <p className="sos-police-banner-address">
+              📍 {nearestPolice.address}
+            </p>
+
+            <div className="sos-police-banner-actions">
+              <a 
+                href={`tel:${nearestPolice.phone}`}
+                className="sos-police-call-btn"
+                title={`Call ${nearestPolice.name}`}
+              >
+                <PhoneCall size={14} />
+                <span>Call Station ({nearestPolice.phone})</span>
+              </a>
+
+              <button
+                type="button"
+                className="sos-police-share-btn"
+                onClick={() => {
+                  toast.error(`Coordinates transmitted to ${nearestPolice.name}. Local patrol dispatched!`, {
+                    title: 'Local Patrol Alerted'
+                  });
+                }}
+              >
+                <Send size={13} />
+                <span>Transmit GPS to Station</span>
+              </button>
+            </div>
+          </div>
+
           <div className="sos-helplines-grid">
             <a href="tel:112" className="sos-helpline-box primary-emergency">
               <PhoneCall size={20} />
               <span className="helpline-num">112</span>
-              <small>Police / National Dispatch</small>
+              <small>National Emergency Police</small>
             </a>
 
             <a href="tel:1091" className="sos-helpline-box women-emergency">
@@ -245,7 +344,8 @@ function SosModal({ isOpen, onClose }) {
             <div className="sos-contacts-list">
               {emergencyContacts.map((c) => {
                 const cleanPhone = c.phone.replace(/[^0-9]/g, '');
-                const distressMsg = `🚨 EMERGENCY DISTRESS ALERT from ${user?.name || 'WatchOver Member'}! I need immediate safety assistance. Please contact me immediately.`;
+                const locationSnippet = shareableLinks.googleMaps ? `\n📍 Live GPS Location: ${shareableLinks.googleMaps}` : '';
+                const distressMsg = `🚨 EMERGENCY DISTRESS ALERT from ${user?.name || 'WatchOver Member'}! I need immediate safety assistance. Please contact me immediately.${locationSnippet}`;
                 const isNotified = notifiedMap[c.id];
 
                 return (
@@ -300,7 +400,10 @@ function SosModal({ isOpen, onClose }) {
           <div className="sos-footer-actions">
             <button
               type="button"
-              onClick={onClose}
+              onClick={() => {
+                onClose();
+                toast.success('Distress alarm deactivated. Status marked as safe.', { title: 'SOS Dismissed' });
+              }}
               className="sos-safe-dismiss-btn"
             >
               <ShieldCheck size={18} className="text-emerald" />

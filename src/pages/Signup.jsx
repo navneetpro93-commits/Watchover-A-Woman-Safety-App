@@ -3,6 +3,13 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { UserPlus, User, Mail, Lock } from 'lucide-react';
 
+/**
+ * Signup Page Component
+ * Demonstrates:
+ * 1. Controlled form inputs with useState
+ * 2. Basic form validation (password matching)
+ * 3. Navigation redirection to Login
+ */
 function Signup() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -27,12 +34,20 @@ function Signup() {
 
     if (password.length < 6) {
       setMessage('Password must be at least 6 characters long.');
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim().toLowerCase();
+
+    if (!trimmedName || !trimmedEmail || !password || !confirmPassword) {
+      setMessage('Please fill in all fields.');
       setIsSuccess(false);
       return;
     }
 
     if (password !== confirmPassword) {
       setMessage('Passwords do not match. Please try again.');
+    if (password.length < 6) {
+      setMessage('Password must be at least 6 characters long.');
       setIsSuccess(false);
       return;
     }
@@ -58,11 +73,34 @@ function Signup() {
 
     if (alreadyExists) {
       setMessage('An account with this email already exists. Please log in.');
+    if (password !== confirmPassword) {
+      setMessage('Passwords do not match. Please try again.');
       setIsSuccess(false);
       return;
     }
 
     // Create new user
+    // Load existing registered users from localStorage
+    let existingUsers = [];
+    try {
+      const stored = localStorage.getItem('watchover_users');
+      existingUsers = stored ? JSON.parse(stored) : [];
+      if (!Array.isArray(existingUsers)) existingUsers = [];
+    } catch {
+      existingUsers = [];
+    }
+
+    // Prevent duplicate registration with the same email
+    const alreadyExists = existingUsers.some(
+      (u) => u.email && u.email.toLowerCase() === trimmedEmail
+    );
+
+    if (alreadyExists) {
+      setMessage('An account with this email already exists. Please log in.');
+      setIsSuccess(false);
+      return;
+    }
+
     const newUser = {
       id: `user_${Date.now()}`,
       name: trimmedName,
@@ -78,6 +116,8 @@ function Signup() {
     };
 
     const updatedUsers = [...existingUsers, newUser];
+
+    localStorage.setItem('watchover_users', JSON.stringify(updatedUsers));
 
     localStorage.setItem('watchover_users', JSON.stringify(updatedUsers));
 

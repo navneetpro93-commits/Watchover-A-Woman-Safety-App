@@ -1,91 +1,77 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { LogIn, Mail, Lock } from 'lucide-react';
-import FormField from '../components/FormField';
-import { validateEmail, validateRequired } from '../utils/validation';
-import { useAuth } from '../context/AuthContext';
 
 /**
  * Login Page Component
- * Demonstrates CE2 Syllabus Topics:
- * - Form handling in React with Reusable FormField components
- * - Validation strategies (onBlur validation + onSubmit check)
- * - Consuming AuthContext directly for authentication flow
+ * Demonstrates:
+ * 1. Controlled inputs using useState (email, password)
+ * 2. Event handling: onChange & onSubmit
+ * 3. Frontend authentication demonstration
+ * 
+ * @param {Object} props
+ * @param {Function} props.onLogin - Function to pass user data back to App state
  */
-function Login({ onLogin: propOnLogin }) {
-  const { login: contextLogin } = useAuth();
-  const handleAuthLogin = propOnLogin || contextLogin;
-
-  const [formData, setFormData] = useState({
-    email: '',
-    password: ''
-  });
-
-  const [errors, setErrors] = useState({});
-  const [touched, setTouched] = useState({});
+function Login({ onLogin }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
 
   const navigate = useNavigate();
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-
-    // Clear error dynamically once user starts typing
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: '' }));
-    }
-  };
-
-  const handleBlur = (e) => {
-    const { name, value } = e.target;
-    setTouched((prev) => ({ ...prev, [name]: true }));
-
-    let err = '';
-    if (name === 'email') err = validateEmail(value);
-    if (name === 'password') err = validateRequired(value, 'Password');
-
-    setErrors((prev) => ({ ...prev, [name]: err }));
-  };
-
-  const validateAll = () => {
-    const newErrors = {
-      email: validateEmail(formData.email),
-      password: validateRequired(formData.password, 'Password')
-    };
-
-    setErrors(newErrors);
-    return !Object.values(newErrors).some(Boolean);
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!validateAll()) {
-      setMessage('Please resolve the errors highlighted below.');
+    const trimmedEmail = email.trim().toLowerCase();
+
+    if (!trimmedEmail || !password) {
+      setMessage('Please enter both email and password.');
       setIsSuccess(false);
       return;
     }
 
-    const derivedName = formData.email.split('@')[0];
-    const formattedName = derivedName.charAt(0).toUpperCase() + derivedName.slice(1);
+    // Read registered users from localStorage
+    let registeredUsers = [];
+    try {
+      const stored = localStorage.getItem('watchover_users');
+      registeredUsers = stored ? JSON.parse(stored) : [];
+      if (!Array.isArray(registeredUsers)) registeredUsers = [];
+    } catch {
+      registeredUsers = [];
+    }
 
-    const userData = {
-      name: formattedName,
-      email: formData.email
-    };
+    // Match user by email
+    const matchedUser = registeredUsers.find(
+      (u) => u.email && u.email.toLowerCase() === trimmedEmail
+    );
+
+    if (!matchedUser) {
+      setMessage('No account found with this email. Please sign up first.');
+      setIsSuccess(false);
+      return;
+    }
+
+    // Verify password matches stored account password
+    if (matchedUser.password !== password) {
+      setMessage('Incorrect password. Please try again.');
+      setIsSuccess(false);
+      return;
+    }
+
+    // Build active session payload (excluding raw password)
+    const { password: _removed, ...sessionUser } = matchedUser;
 
     setMessage('Login successful! Redirecting to Home...');
     setIsSuccess(true);
 
-    if (handleAuthLogin) {
-      handleAuthLogin(userData);
+    if (onLogin) {
+      onLogin(sessionUser);
     }
 
     setTimeout(() => {
       navigate('/home');
-    }, 800);
+    }, 1000);
   };
 
   return (
@@ -106,36 +92,36 @@ function Login({ onLogin: propOnLogin }) {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="auth-form" noValidate>
-            <FormField
-              id="email"
-              name="email"
-              label="Email Address"
-              type="email"
-              value={formData.email}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              placeholder="name@example.com"
-              required
-              autoComplete="email"
-              icon={<Mail size={18} className="input-icon" />}
-              error={touched.email ? errors.email : ''}
-            />
+          <form onSubmit={handleSubmit} className="auth-form">
+            <div className="form-group">
+              <label htmlFor="email">Email Address</label>
+              <div className="input-wrapper">
+                <Mail size={18} className="input-icon" />
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="name@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
 
-            <FormField
-              id="password"
-              name="password"
-              label="Password"
-              type="password"
-              value={formData.password}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              placeholder="Enter your password"
-              required
-              autoComplete="current-password"
-              icon={<Lock size={18} className="input-icon" />}
-              error={touched.password ? errors.password : ''}
-            />
+            <div className="form-group">
+              <label htmlFor="password">Password</label>
+              <div className="input-wrapper">
+                <Lock size={18} className="input-icon" />
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
 
             <button type="submit" className="btn-primary auth-submit-btn">
               Log In
